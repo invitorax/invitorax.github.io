@@ -1,0 +1,26 @@
+{
+  "designId": "royal-ivory-gold",
+  "name": "Royal Ivory Gold",
+  "templateType": "generic-tokenized",
+  "features": [
+    "countdown",
+    "static-html"
+  ],
+  "eventsCount": 0,
+  "gallerySlotsCount": 0,
+  "requiredFields": [
+    "groom",
+    "bride",
+    "date",
+    "venue"
+  ],
+  "optionalFields": [
+    "groomParents",
+    "brideParents",
+    "events",
+    "photos",
+    "music",
+    "note",
+    "mapsLink"
+  ]
+}

@@ -1,0 +1,12 @@
+
+:root { --ivory: #faf5eb; --ink: #2b2118; --gold: #b88b3a; }
+* { box-sizing: border-box; }
+body { margin:0; font-family: Georgia, serif; background: var(--ivory); color: var(--ink); line-height: 1.6; }
+.invite-shell { max-width: 720px; margin: 0 auto; padding: 2.5rem 1.25rem; text-align: center; }
+section { background: #fffdf8; border: 1px solid rgba(184,139,58,0.35); border-radius: 16px; padding: 2rem 1.25rem; margin-bottom: 1.5rem; box-shadow: 0 10px 30px rgba(43,33,24,0.06); }
+.eyebrow { letter-spacing: 0.2em; font-size: 0.78rem; color: var(--gold); }
+h1 { font-size: clamp(2rem, 6vw, 3.2rem); margin: 0.5rem 0; }
+.btn-primary { display:inline-block; margin-top: 0.75rem; padding: 0.75rem 1.4rem; background: var(--gold); color:#fff; text-decoration:none; border-radius: 999px; }
+.btn-outline { padding: 0.55rem 1.1rem; border: 1px solid var(--gold); background: transparent; color: var(--ink); border-radius: 999px; cursor: pointer; }
+.fade-in { animation: riseIn 0.8s ease both; }
+@keyframes riseIn { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: translateY(0); } }

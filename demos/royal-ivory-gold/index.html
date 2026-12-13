@@ -1,0 +1,38 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{{GROOM_NAME}} &amp; {{BRIDE_NAME}} — Royal Ivory Gold Invitation</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main class="invite-shell">
+    <section class="hero fade-in">
+      <p class="eyebrow">TOGETHER WITH THEIR FAMILIES</p>
+      <h1 data-invitorax="couple">{{GROOM_NAME}} &amp; {{BRIDE_NAME}}</h1>
+      <p class="parents">
+        <span data-invitorax="groom-parents">{{GROOM_PARENTS}}</span><br>
+        <span data-invitorax="bride-parents">{{BRIDE_PARENTS}}</span>
+      </p>
+      <button id="musicToggle" class="btn-outline" type="button" aria-pressed="false">Play Ambient Chime</button>
+    </section>
+
+    <section class="details fade-in">
+      <h2>Wedding Celebration</h2>
+      <p class="date" data-invitorax="date">{{WEDDING_DATE}}</p>
+      <p class="venue" data-invitorax="venue">{{VENUE}}</p>
+      <p class="address" data-invitorax="address">{{ADDRESS}}</p>
+      <a class="btn-primary" data-invitorax="maps-link" href="{{MAPS_LINK}}" target="_blank" rel="noopener">Open Venue in Google Maps</a>
+    </section>
+
+    <section class="countdown-box fade-in">
+      <h2>Counting Down</h2>
+      <div id="countdown" data-target="{{WEDDING_ISO_DATE}}">Loading countdown...</div>
+    </section>
+
+    <section class="note-box fade-in">
+      <p data-invitorax="message">{{MESSAGE}}</p>
+    </section>
+  </main>
+  <script src="app.js"></script>
+
+</body></html>

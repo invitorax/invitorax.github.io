@@ -33,6 +33,7 @@ const invitationConfig = {
       "addressKn": "5/15, Jessore Road (South), Madhyamgram, Kolkata, West Bengal 700129",
       "dress": "",
       "dressKn": "",
+      "illustration": "assets/ceremonies/function-tilak.png",
       "timeText": ""
     },
     {
@@ -46,6 +47,7 @@ const invitationConfig = {
       "addressKn": "168, Krishnanagar Road, Noapara, Barasat, Kolkata, West Bengal 700125",
       "dress": "",
       "dressKn": "",
+      "illustration": "assets/ceremonies/function-haldi-mehendi.png",
       "timeText": ""
     },
     {

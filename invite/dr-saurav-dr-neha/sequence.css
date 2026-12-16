@@ -85,7 +85,7 @@ body::before{content:"";position:fixed;inset:0;z-index:-1;background:url("assets
 @keyframes arrive-spaced{from{opacity:0;transform:translateY(12px);letter-spacing:.34em}to{opacity:1;transform:translateY(0);letter-spacing:.23em}}
 @keyframes bloom{from{opacity:0;transform:scale(.4) rotate(-12deg)}to{opacity:1;transform:scale(1) rotate(0)}}
 @keyframes unfurl{from{opacity:0;transform:scaleX(.15)}to{opacity:1;transform:scaleX(1)}}
-@keyframes write-stroke{from{clip-path:inset(-22% 100% -22% -4%);opacity:.35}to{clip-path:inset(-22% -5% -22% -4%);opacity:1}}
+@keyframes write-stroke{from{clip-path:inset(-50% 100% -40% -8%);opacity:.35}to{clip-path:inset(-50% -12% -40% -8%);opacity:1}}
 
 /* High-resolution lettering sits over real, editable text. Changed names use the local script face. */
 .ink-mark{display:block;position:relative!important;width:var(--ink-width);max-width:94%;aspect-ratio:var(--ink-ratio);height:auto;padding:0!important;line-height:0!important;color:transparent!important;text-shadow:none!important;margin-inline:auto!important;font-size:0!important}
@@ -246,3 +246,13 @@ body::before{content:"";position:fixed;inset:0;z-index:-1;background:url("assets
 @keyframes ink-appear{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
 .scratch-art #scratch{inset:.8%;width:98.4%;height:98.4%;clip-path:url(#scratch-heart)}
 .footer-byline{font-size:.85rem;color:#776552}
+
+/* Customer typography & ceremony card calibration */
+.film-title{inset:13.2% 6% auto}
+.film-title h1{font-size:clamp(2.35rem,10.6cqw,3.9rem);line-height:1.24;margin:.68rem auto 0;row-gap:.12rem}
+.film .written-name{padding:.22em .08em .1em;line-height:1.18}
+.film-title .cover-amp{font-size:clamp(1.3rem,5.8cqw,2.1rem);margin:.08rem auto .14rem}
+.film-title .cover-divider{margin:1.5% auto 2%}
+.blessing-card .family-name{font-size:clamp(2.15rem,9cqw,3.25rem);line-height:1.24;padding-block:.14em;margin:.48rem auto}
+.event,.event+.event{min-height:118cqw;justify-content:center;gap:2.2cqw;padding:15cqw 6.5cqw 11.5cqw}
+.event h3{font-size:clamp(2.15rem,8.6cqw,3.2rem);line-height:1.26;padding:.12em .04em .04em;margin-bottom:.35rem}

@@ -386,9 +386,10 @@ const illustrations = new Set(['haldi', 'mehendi', 'sangeet', 'wedding']);
 for (const event of settings.events) {
   const card = element('article', undefined, 'event');
   card.dataset.eventId = event.id;
-  if (illustrations.has(event.id)) {
+  const artSrc = event.illustration || (illustrations.has(event.id) ? 'assets/ceremonies/function-' + event.id + '.webp' : '');
+  if (artSrc) {
     const art = element('img');
-    art.src = 'assets/ceremonies/function-' + event.id + '.webp';
+    art.src = artSrc;
     art.alt = '';
     art.width = art.height = 640;
     card.append(art);
@@ -648,8 +649,7 @@ if (settings.photos.length) {
     const img = element('img');
     img.src = src;
     img.alt = '';
-    img.loading = 'lazy';
-    img.addEventListener('load', () => { if (img.naturalWidth > img.naturalHeight) img.classList.add('is-landscape'); });
+    
     thumb.append(img);
     thumb.addEventListener('click', () => { pauseUntil = performance.now() + 8000; updatePhoto(index); });
     thumbnails.append(thumb);

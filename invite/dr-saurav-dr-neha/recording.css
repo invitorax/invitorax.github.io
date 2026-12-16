@@ -37,8 +37,8 @@ h2{font-size:clamp(2.48rem,10.2vw,4.1rem);line-height:1.24}
 .film[data-state="open"] .film-title .getting-married{animation-delay:3.09s}
 .film[data-state="open"] .scroll{animation-delay:3.35s}
 @keyframes pen-write{
-  from{clip-path:inset(-10% 100% -12% -.25em);opacity:.75}
-  to{clip-path:inset(-10% -.25em -12% -.25em);opacity:1}
+  from{clip-path:inset(-50% 100% -40% -.3em);opacity:.75}
+  to{clip-path:inset(-50% -.3em -40% -.3em);opacity:1}
 }
 .film .fountain-glow{opacity:.44}
 .petal-field i{filter:saturate(.79)}

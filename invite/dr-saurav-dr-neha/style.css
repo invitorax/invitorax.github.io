@@ -172,3 +172,7 @@ section + section::before,.farewell::before{
 .thanks-copy{max-width:25rem;margin:auto}
 .thanks-path{min-height:9.5rem;align-content:end}
 .footer-meta{text-shadow:0 0 8px #f8f2ff,0 0 12px #f8f2ff}
+
+#photo { object-position: center 18%; }
+#photo.is-landscape, .thumbs img.is-landscape { object-fit: contain; background: radial-gradient(circle, #f7f1fd 0%, #e5d7f5 100%); }
+.thumbs img { width: 100%; object-position: center 18%; }

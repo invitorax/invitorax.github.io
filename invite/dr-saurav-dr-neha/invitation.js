@@ -637,6 +637,9 @@ function updatePhoto(index) {
   });
 }
 
+const syncPhotoOrientation = () => { if (photo?.naturalWidth) photo.classList.toggle('is-landscape', photo.naturalWidth > photo.naturalHeight); };
+photo?.addEventListener('load', syncPhotoOrientation);
+if (photo?.complete) syncPhotoOrientation();
 if (settings.photos.length) {
   settings.photos.forEach(({src, caption}, index) => {
     const thumb = element('button');
@@ -646,6 +649,7 @@ if (settings.photos.length) {
     img.src = src;
     img.alt = '';
     img.loading = 'lazy';
+    img.addEventListener('load', () => { if (img.naturalWidth > img.naturalHeight) img.classList.add('is-landscape'); });
     thumb.append(img);
     thumb.addEventListener('click', () => { pauseUntil = performance.now() + 8000; updatePhoto(index); });
     thumbnails.append(thumb);

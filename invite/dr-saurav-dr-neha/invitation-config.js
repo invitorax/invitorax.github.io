@@ -63,5 +63,34 @@ const invitationConfig = {
       "dressKn": ""
     }
   ],
-  "photos": []
+  "photos": [
+    {
+      "src": "assets/gallery/customer-photo-01.jpg",
+      "caption": "Dr. Saurav & Dr. Neha",
+      "captionKn": "Dr. Saurav & Dr. Neha",
+      "alt": "Dr. Saurav and Dr. Neha smiling portrait together",
+      "altKn": "Dr. Saurav and Dr. Neha smiling portrait together"
+    },
+    {
+      "src": "assets/gallery/customer-photo-02.jpg",
+      "caption": "Together Always",
+      "captionKn": "Together Always",
+      "alt": "Dr. Saurav and Dr. Neha gazing at each other",
+      "altKn": "Dr. Saurav and Dr. Neha gazing at each other"
+    },
+    {
+      "src": "assets/gallery/customer-photo-03.jpg",
+      "caption": "Hand in Hand",
+      "captionKn": "Hand in Hand",
+      "alt": "Close up of Dr. Neha holding Dr. Saurav's arm with bridal mehndi",
+      "altKn": "Close up of Dr. Neha holding Dr. Saurav's arm with bridal mehndi"
+    },
+    {
+      "src": "assets/gallery/customer-photo-04.jpg",
+      "caption": "Cherished Moments",
+      "captionKn": "Cherished Moments",
+      "alt": "Dr. Saurav and Dr. Neha seated together smiling",
+      "altKn": "Dr. Saurav and Dr. Neha seated together smiling"
+    }
+  ]
 };

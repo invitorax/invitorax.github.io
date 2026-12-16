@@ -266,5 +266,5 @@ body::before{content:"";position:fixed;inset:0;z-index:-1;background:url("assets
 .scratch-date b{font-size:clamp(2.6rem,10.5vw,3.6rem)!important;line-height:1!important;margin:.05rem 0 .28rem}
 .scratch-date .card-month{font-size:clamp(1.85rem,7.2vw,2.35rem)!important;line-height:1.28!important;padding-top:.08em}
 .scratch-date .card-year{font-size:clamp(.74rem,2.8vw,.88rem)!important;letter-spacing:.24em!important;margin-top:.05rem}
-.section > .eyebrow + h2{margin:.9rem 0 1.45rem!important;line-height:1.28!important;padding-top:.16em}
-.functions h2,#events-title{font-size:clamp(2.05rem,8.2vw,2.95rem)!important;margin-top:1.05rem!important;margin-bottom:1.5rem!important}
+.section > .eyebrow + h2{margin-block:.9rem 1.45rem!important;margin-inline:auto!important;line-height:1.28!important;padding-top:.16em}
+.functions h2,#events-title{font-size:clamp(2.05rem,8.2vw,2.95rem)!important;margin-block:1.05rem 1.5rem!important;margin-inline:auto!important}

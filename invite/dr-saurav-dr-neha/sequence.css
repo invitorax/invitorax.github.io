@@ -256,3 +256,15 @@ body::before{content:"";position:fixed;inset:0;z-index:-1;background:url("assets
 .blessing-card .family-name{font-size:clamp(2.15rem,9cqw,3.25rem);line-height:1.24;padding-block:.14em;margin:.48rem auto}
 .event,.event+.event{min-height:118cqw;justify-content:center;gap:2.2cqw;padding:15cqw 6.5cqw 11.5cqw}
 .event h3{font-size:clamp(2.15rem,8.6cqw,3.2rem);line-height:1.26;padding:.12em .04em .04em;margin-bottom:.35rem}
+
+/* Seamless hero-to-body transition, scroll pill, scratch heart & section heading clearance */
+.film::before{height:11%;background:linear-gradient(transparent 0%,rgba(250,235,215,.65) 55%,rgb(250,235,215) 100%)}
+.blessing::before{content:"";position:absolute;inset:0 0 auto;height:28px;background:linear-gradient(rgb(250,235,215) 0%,transparent 100%);pointer-events:none;z-index:3}
+.scroll{flex-direction:row!important;align-items:center;gap:.38rem!important;min-height:36px!important;padding:.4rem 1rem!important;border-radius:999px!important;white-space:nowrap;border:1px solid #cdb8e6!important}
+.scratch-date{padding-top:4%!important;padding-bottom:12%!important;gap:.26rem;align-content:center;justify-items:center}
+.scratch-date .card-weekday{font-size:clamp(.7rem,2.7vw,.84rem)!important;letter-spacing:.24em!important;margin-bottom:.15rem}
+.scratch-date b{font-size:clamp(2.6rem,10.5vw,3.6rem)!important;line-height:1!important;margin:.05rem 0 .28rem}
+.scratch-date .card-month{font-size:clamp(1.85rem,7.2vw,2.35rem)!important;line-height:1.28!important;padding-top:.08em}
+.scratch-date .card-year{font-size:clamp(.74rem,2.8vw,.88rem)!important;letter-spacing:.24em!important;margin-top:.05rem}
+.section > .eyebrow + h2{margin:.9rem 0 1.45rem!important;line-height:1.28!important;padding-top:.16em}
+.functions h2,#events-title{font-size:clamp(2.05rem,8.2vw,2.95rem)!important;margin-top:1.05rem!important;margin-bottom:1.5rem!important}

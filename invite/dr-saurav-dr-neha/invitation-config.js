@@ -91,6 +91,13 @@ const invitationConfig = {
       "captionKn": "Cherished Moments",
       "alt": "Dr. Saurav and Dr. Neha seated together smiling",
       "altKn": "Dr. Saurav and Dr. Neha seated together smiling"
+    },
+    {
+      "src": "assets/gallery/customer-photo-05.jpg",
+      "caption": "Joyful Memories",
+      "captionKn": "Joyful Memories",
+      "alt": "Dr. Saurav and Dr. Neha mirror selfie smiling together",
+      "altKn": "Dr. Saurav and Dr. Neha mirror selfie smiling together"
     }
   ]
 };

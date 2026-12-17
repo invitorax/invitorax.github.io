@@ -1,0 +1,29 @@
+{
+  "designId": "botanical-toile-envelope",
+  "name": "Botanical Toile & Wax-Seal Envelope",
+  "templateType": "modular-config",
+  "features": [
+    "music-player",
+    "countdown",
+    "rsvp",
+    "config-driven",
+    "bilingual-ready"
+  ],
+  "eventsCount": 1,
+  "gallerySlotsCount": 0,
+  "requiredFields": [
+    "groom",
+    "bride",
+    "date",
+    "venue"
+  ],
+  "optionalFields": [
+    "groomParents",
+    "brideParents",
+    "events",
+    "photos",
+    "music",
+    "note",
+    "mapsLink"
+  ]
+}

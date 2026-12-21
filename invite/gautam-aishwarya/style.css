@@ -172,3 +172,5 @@ section + section::before,.farewell::before{
 .thanks-copy{max-width:25rem;margin:auto}
 .thanks-path{min-height:9.5rem;align-content:end}
 .footer-meta{text-shadow:0 0 8px #fff2d9,0 0 12px #fff2d9}
+
+#first-family, #second-family { white-space: pre-line; }

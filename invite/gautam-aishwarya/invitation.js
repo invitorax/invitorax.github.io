@@ -77,7 +77,7 @@ function formatEventTime(timestamp, lang) {
 const i18n = {
   kn: {
     pageTitleSuffix: 'ವಿವಾಹ ಆಮಂತ್ರಣ',
-    ampWord: 'ಮತ್ತು',
+    ampWord: settings.ampWordKn || 'ಮತ್ತು',
     toggleText: 'English',
     toggleAria: 'Switch language to English',
     openBtn: 'ತೆರೆಯಲು ಸ್ಪರ್ಶಿಸಿ',

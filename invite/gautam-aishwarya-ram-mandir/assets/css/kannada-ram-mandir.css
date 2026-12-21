@@ -1,0 +1,320 @@
+@font-face {
+  font-family: "Kannada Serif";
+  src: url("../fonts/NotoSerifKannada.woff2") format("woff2");
+  font-weight: 400 800;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Kannada Sans";
+  src: url("../fonts/NotoSansKannada.woff2") format("woff2");
+  font-weight: 400 700;
+  font-display: swap;
+}
+
+/* Floating Language Toggle button (accessible before & after gate opens) */
+.lang-toggle {
+  position: fixed;
+  top: max(12px, env(safe-area-inset-top));
+  right: max(12px, env(safe-area-inset-right));
+  z-index: 1050;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 40px;
+  padding: 8px 15px;
+  border: 1.5px solid #e7b86a;
+  border-radius: 999px;
+  background: rgba(54, 24, 7, 0.92);
+  color: #fff2d6;
+  box-shadow: 0 4px 16px rgba(38, 16, 4, 0.34);
+  font-family: "Kannada Sans", system-ui, -apple-system, sans-serif;
+  font-size: 13.5px;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  line-height: 1.1;
+  cursor: pointer;
+  backdrop-filter: blur(6px);
+  transition: transform 0.16s ease, background-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.lang-toggle:hover {
+  background: #4e2208;
+  transform: translateY(-1px);
+  box-shadow: 0 6px 20px rgba(38, 16, 4, 0.42);
+}
+
+.lang-toggle:focus-visible {
+  outline: 2px solid #ffd886 !important;
+  outline-offset: 2px;
+}
+
+/* English display sizing safeguard for Goutam & Aishwarya */
+html[lang="en"] .type-akash {
+  font-size: calc(1rem * 4.35);
+  line-height: 1.04;
+}
+
+/* Kannada Hero Typography */
+html[lang="kn"] .type-akash {
+  font-family: "Kannada Serif", "Noto Serif Kannada", serif;
+  font-size: calc(1rem * 3.05);
+  font-weight: 700;
+  line-height: 1.24;
+  letter-spacing: 0.01em;
+}
+
+html[lang="kn"] .type-weds {
+  font-family: "Kannada Serif", "Noto Serif Kannada", serif;
+  font-size: calc(1rem * 1.45);
+  font-weight: 600;
+  line-height: 1.35;
+  margin-block: 2px 4px;
+}
+
+/* Temple gate trigger & Kannada font compatibility */
+html[lang="kn"] .gate-trigger span,
+html[lang="kn"] .motion-controls button,
+html[lang="kn"] .scroll-cue,
+html[lang="kn"] .map-google,
+html[lang="kn"] .copy-address,
+html[lang="kn"] .timer-unit {
+  font-family: "Kannada Sans", system-ui, sans-serif;
+}
+
+/* Invocation + Shlok block */
+.vakratunda-shlok {
+  height: auto;
+  min-height: 44px;
+  white-space: normal;
+  max-width: 340px;
+}
+
+.blessing-kula-line {
+  font-weight: 700 !important;
+  font-size: 13.5px !important;
+  color: #8f3e12 !important;
+  margin-bottom: 4px !important;
+  letter-spacing: 0.02em;
+}
+
+html[lang="kn"] .blessing-kula-line {
+  font-family: "Kannada Serif", serif !important;
+  font-size: 13.5px !important;
+  line-height: 1.45 !important;
+}
+
+html[lang="kn"] .type--detail {
+  font-family: "Kannada Serif", serif;
+  font-size: 11.5px;
+  line-height: 1.5;
+}
+
+/* Family details area inside temple arch */
+.invitation-details {
+  top: 902px;
+  padding-inline: 38px;
+}
+
+.family-details {
+  max-width: 346px;
+  height: auto;
+  min-height: 390px;
+  gap: 7px;
+  padding-top: 6px;
+}
+
+.groom-name .type-akash-detail,
+.bride-name .type-akash-detail {
+  font-size: calc(1rem * 1.45);
+  line-height: 1.28;
+  font-weight: 700;
+}
+
+html[lang="en"] .groom-name .type-akash-detail,
+html[lang="en"] .bride-name .type-akash-detail {
+  font-family: "Minion Pro Semibold", Georgia, serif;
+  font-size: calc(1rem * 1.5);
+  line-height: 1.22;
+}
+
+html[lang="kn"] .groom-name .type-akash-detail,
+html[lang="kn"] .bride-name .type-akash-detail {
+  font-family: "Kannada Serif", serif;
+  font-size: 19px;
+  line-height: 1.4;
+}
+
+.type-with-the-heavenly-blessings-from,
+.type-late-shri-rajmani-pathak-smt-ambika-,
+.type-with-immense-joy-and-happiness-the-p,
+.type-g-s-o-shri-rajmani-pathak-smt-ambika {
+  font-size: 12.2px;
+  line-height: 1.48;
+}
+
+html[lang="kn"] .type-with-the-heavenly-blessings-from,
+html[lang="kn"] .type-late-shri-rajmani-pathak-smt-ambika-,
+html[lang="kn"] .type-with-immense-joy-and-happiness-the-p,
+html[lang="kn"] .type-g-s-o-shri-rajmani-pathak-smt-ambika,
+html[lang="kn"] .type-a-journey-of-celebration,
+html[lang="kn"] .type-mark-your-calendars-we-can-t-wait-to,
+html[lang="kn"] .type-ring-ceremony,
+html[lang="kn"] .type-event-date,
+html[lang="kn"] .type-pune-maharashtra,
+html[lang="kn"] .type-meet-thebride-groom,
+html[lang="kn"] .story-copy,
+html[lang="kn"] .type-looking-forward-to-see-you,
+html[lang="kn"] .venue-title,
+html[lang="kn"] .venue-address,
+html[lang="kn"] .type-the-countdownto-forever-begins,
+html[lang="kn"] .timer-date,
+html[lang="kn"] #rsvp-form,
+html[lang="kn"] #rsvp-form input,
+html[lang="kn"] #rsvp-form button,
+html[lang="kn"] #rsvp-form select,
+html[lang="kn"] #rsvp-form a,
+html[lang="kn"] #event-options label {
+  font-family: "Kannada Serif", "Kannada Sans", serif !important;
+}
+
+html[lang="kn"] .type-with {
+  font-family: "Kannada Serif", serif;
+  font-size: 20px;
+  font-weight: 700;
+  line-height: 1.3;
+  margin-block: 2px;
+}
+
+/* Push timeline spacer down cleanly if family block expands in Kannada */
+.adjust-peacock-spacer {
+  height: 1210px;
+}
+
+/* Single Wedding Card Layout inside .timeline */
+.peacock-background {
+  height: 100%;
+}
+
+.event-main-group {
+  padding: 935px 24px 54px;
+}
+
+.all-events {
+  width: 100%;
+  justify-content: center;
+}
+
+.event-1,
+.event-2,
+.event-3,
+.event-4,
+.event-6 {
+  display: none !important;
+}
+
+.event-5 {
+  width: 248px;
+  min-height: 378px;
+  padding: 60px 22px 104px;
+}
+
+.e5-data {
+  height: auto;
+  min-height: 185px;
+  overflow: visible;
+  gap: 9px;
+}
+
+.event-5-title {
+  max-height: none;
+}
+
+.event-5-title .type-ring-ceremony {
+  font-size: 19px;
+  line-height: 1.3;
+}
+
+.event-5 .type-event-date {
+  font-size: 13.5px;
+  line-height: 1.42;
+}
+
+.event-5 .type-pune-maharashtra {
+  font-size: 12.5px;
+  line-height: 1.45;
+  margin-top: 2px;
+}
+
+/* Kannada scale tuning across headings */
+html[lang="kn"] .type-a-journey-of-celebration {
+  font-size: 25px;
+  line-height: 1.32;
+}
+
+html[lang="kn"] .type-mark-your-calendars-we-can-t-wait-to {
+  font-size: 13.5px;
+  line-height: 1.5;
+}
+
+/* Section 2 — Cordial Invitation & Hosts inside Mandap Arch Frame */
+.main-group-meet {
+  padding: 432px 0 36px;
+  gap: 12px;
+}
+
+html[lang="kn"] .type-meet-thebride-groom {
+  font-size: 24px;
+  line-height: 1.32;
+}
+
+.meet-story-text {
+  top: 50%;
+  left: 50%;
+  width: 274px;
+  transform: translate(-50%, -50%);
+}
+
+.story-copy {
+  font-size: 13px;
+  line-height: 1.52;
+}
+
+html[lang="kn"] .story-copy {
+  font-size: 12.3px;
+  line-height: 1.58;
+}
+
+/* Section 3 — Location, RSVP & Countdown */
+html[lang="kn"] .type-looking-forward-to-see-you {
+  font-size: 24px;
+  line-height: 1.34;
+}
+
+html[lang="kn"] .venue-title {
+  font-size: 19px;
+  font-weight: 700;
+  line-height: 1.38;
+}
+
+html[lang="kn"] .venue-address {
+  font-size: 14.5px;
+  line-height: 1.52;
+}
+
+html[lang="kn"] .type-the-countdownto-forever-begins {
+  font-size: 23px;
+  line-height: 1.35;
+}
+
+.rsvp-status-msg {
+  margin-top: 2px;
+  padding: 10px 12px;
+  border-radius: 10px;
+  background: #edf9f1;
+  border: 1px solid #8fd2a5;
+  color: #165f30;
+  font-size: 12.5px;
+  line-height: 1.45;
+  text-align: center;
+}

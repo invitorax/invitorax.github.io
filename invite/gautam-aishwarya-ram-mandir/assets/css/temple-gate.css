@@ -1,0 +1,138 @@
+html.temple-gate-locked {
+  overflow: hidden;
+  overscroll-behavior: none;
+}
+
+.temple-gate-locked #invitation-content {
+  transform-origin: center top;
+}
+
+.temple-gate {
+  position: fixed;
+  z-index: 1000;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  background: radial-gradient(ellipse, #552d14, #241207 72%);
+}
+
+.temple-gate[hidden] { display: none; }
+
+.temple-gate:is([data-phase="opening"], [data-phase="revealing"]) {
+  background: transparent;
+}
+
+.gate-stage {
+  position: relative;
+  width: min(100vw, 56.28vh, 430px);
+  width: min(100vw, 56.28dvh, 430px);
+  aspect-ratio: 941 / 1672;
+  perspective: 650px;
+  perspective-origin: 50% 48%;
+  isolation: isolate;
+}
+
+.temple-gate:is([data-phase="opening"], [data-phase="revealing"]) .gate-stage::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  box-shadow: 0 0 0 100vmax #241207;
+  pointer-events: none;
+}
+
+.gate-image, .gate-frame, .gate-recess {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+.gate-stage img {
+  display: block;
+  user-select: none;
+  pointer-events: none;
+}
+
+.gate-recess {
+  background: radial-gradient(ellipse at 50% 48%, transparent 25%, #3c1d0b63 63%, #30190bcc 86%);
+}
+
+.gate-leaf {
+  position: absolute;
+  top: 16.9258%;
+  width: 32.5186%;
+  height: 67.8828%;
+  backface-visibility: hidden;
+}
+.gate-leaf-left {
+  left: 17.5345%;
+  transform-origin: left center;
+}
+.gate-leaf-right {
+  left: 49.9469%;
+  transform-origin: right center;
+}
+
+.gate-frame, .gate-leaf, .gate-recess { visibility: hidden; }
+.temple-gate:is([data-phase="opening"], [data-phase="revealing"]) :is(.gate-frame, .gate-leaf, .gate-recess) { visibility: visible; }
+.temple-gate:is([data-phase="opening"], [data-phase="revealing"]) .gate-image { visibility: hidden; }
+
+.gate-flower-art {
+  position: absolute;
+  top: 38.6962%;
+  left: 36.6631%;
+  width: 26.5675%;
+  height: 14.9522%;
+  transform-origin: 50.2% 50.2%;
+  visibility: hidden;
+  pointer-events: none;
+}
+.gate-flower-art img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.temple-gate[data-phase="unlocking"] .gate-flower-art { visibility: visible; }
+
+.gate-trigger {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  padding: 0 12px max(16px, env(safe-area-inset-bottom));
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+
+.gate-trigger span {
+  display: block;
+  padding: 9px 17px;
+  border: 1px solid #f1c77b;
+  border-radius: 99px;
+  background: #311907e8;
+  color: #fff0cb;
+  box-shadow: 0 3px 12px #25110466;
+  font: 600 14px/1.2 system-ui, sans-serif;
+}
+
+.gate-trigger:focus-visible {
+  outline: 2px solid #ffdc8a !important;
+  outline-offset: -4px;
+}
+
+.temple-gate[data-phase] .gate-trigger { cursor: wait; }
+.temple-gate[data-phase] .gate-trigger span { opacity: 0; }
+.temple-gate[data-phase] .gate-trigger:focus { outline: none !important; }
+.invitation:focus { outline: none !important; }
+
+.temple-gate-locked .motion-controls,
+.temple-gate-locked .falling-garden,
+.temple-gate-locked .scroll-cue {
+  visibility: hidden;
+}

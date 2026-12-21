@@ -1,6 +1,6 @@
 'use strict';
 
-const invitationDetails = { whatsapp: '' };
+const invitationDetails = { whatsapp: '919886807862' };
 
 function getLang() {
   return document.documentElement.lang === 'en' ? 'en' : 'kn';
@@ -108,8 +108,8 @@ function setupRsvp() {
     if (statusEl) {
       statusEl.hidden = false;
       statusEl.textContent = isEn
-        ? 'Thank you! Your RSVP message is ready to share via WhatsApp.'
-        : 'ಧನ್ಯವಾದಗಳು! ನಿಮ್ಮ ಹಾಜರಾತಿ ಸಂದೇಶವನ್ನು WhatsApp ಮೂಲಕ ಹಂಚಿಕೊಳ್ಳಲು ಸಿದ್ಧಪಡಿಸಲಾಗಿದೆ.';
+        ? 'Thank you! Opening WhatsApp (+91 98868 07862) with your RSVP confirmation.'
+        : 'ಧನ್ಯವಾದಗಳು! ನಿಮ್ಮ ಹಾಜರಾತಿ ಸಂದೇಶದೊಂದಿಗೆ WhatsApp (+91 98868 07862) ತೆರೆಯಲಾಗುತ್ತಿದೆ.';
     }
   });
 

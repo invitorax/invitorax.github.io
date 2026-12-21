@@ -112,8 +112,17 @@ html[lang="kn"] .type--detail {
 
 /* Family details area inside temple arch */
 .invitation-details {
-  top: 902px;
+  top: 926px;
   padding-inline: 38px;
+}
+
+.god-details {
+  padding-top: 24px;
+  gap: 5px;
+}
+
+.god-photo {
+  width: 52px;
 }
 
 .family-details {

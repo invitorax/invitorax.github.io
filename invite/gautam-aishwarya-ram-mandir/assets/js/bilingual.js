@@ -31,6 +31,8 @@
       eventVenue: 'ಅಕ್ಕನ ಬಳಗ ಕಲ್ಯಾಣ ಮಂಟಪ, ಧಾರವಾಡ',
       eventTime: 'ಮಧ್ಯಾಹ್ನ 12:42 ರಿಂದ (ಅಭಿಜಿತ್ ಲಗ್ನ)',
       meetHeading: 'ಮದುವೆಯ ಮಮತೆಯ ಕರೆಯೋಲೆ',
+      galleryLine1: 'ಒಲವಿನ ಸುಂದರ',
+      galleryLine2: 'ಕ್ಷಣಗಳು',
       storyCopy: 'ಸಪ್ರೇಮ ವಂದನೆಗಳು. ಅಭಿಜಿತ್ ಲಗ್ನದ ಶುಭಮುಹೂರ್ತದಲ್ಲಿ ನೆರವೇರಲಿರುವ ಮಾಂಗಲ್ಯಧಾರಣ ಹಾಗೂ ಅಕ್ಷತಾರೋಪಣ ಶುಭ ಮಂಗಳ ಕಾರ್ಯಕ್ಕೆ ತಾವು ಸಹಕುಟುಂಬ ಪರಿವಾರ ಸಮೇತ ಆಗಮಿಸಿ ನವ ವಧು-ವರರಿಗೆ ಶುಭ ಹಾರೈಸಬೇಕಾಗಿ ವಿನಂತಿ. ತಮ್ಮ ಆಗಮನಾಭಿಲಾಷಿಗಳು: ಶ್ರೀಮತಿ ಸುಜಾತಾ ಕೋಂ ಪ್ರಕಾಶ ದೊಡವಾಡ · ದೊಡವಾಡ, ದೊಡಮನಿ, ಕಿತ್ತೂರ, ಉಳ್ಳಿಕಾಶಿ, ತೆಲಗಾವಿ, ಬೆಳಗಲಿ ಹಾಗೂ ಕಾಂಬಳೆ ಬಂಧುಗಳು.',
       mapHeading: 'ವಿವಾಹ ಸ್ಥಳ',
       venueTitle: 'ಅಕ್ಕನ ಬಳಗ ಕಲ್ಯಾಣ ಮಂಟಪ',
@@ -83,6 +85,8 @@
       eventVenue: 'Akkana Balaga Kalyana Mantapa, Dharwad',
       eventTime: '12:42 PM onwards',
       meetHeading: 'Cordial Wedding Invitation',
+      galleryLine1: 'A little glimpse of',
+      galleryLine2: 'our forever',
       storyCopy: 'With warm regards, we joyfully invite you and your family to grace the auspicious Abhijit Lagna Muhurta of Goutam & Aishwarya and shower them with your blessings. Warm Hosts: Smt. Sujata Pr. Dodawad along with the Dodawad, Dodamani, Kittur, Ullikashi, Telagavi, Belagali & Kamble families.',
       mapHeading: 'Wedding Venue & Directions',
       venueTitle: 'Akkana Balaga Kalyana Mantapa',
@@ -188,6 +192,8 @@
     setText('#wedding-start', t.eventTime);
 
     setText('.meet-couple-heading .type-meet-thebride-groom', t.meetHeading);
+    setText('.gallery-sub-1', t.galleryLine1);
+    setText('.gallery-sub-2', t.galleryLine2);
     const storyEl = document.querySelector('.story-copy');
     if (storyEl) {
       storyEl.innerHTML = t.storyCopy

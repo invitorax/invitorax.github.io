@@ -257,10 +257,25 @@ html[lang="kn"] .type-mark-your-calendars-we-can-t-wait-to {
   line-height: 1.5;
 }
 
-/* Section 2 — Cordial Invitation & Hosts inside Mandap Arch Frame */
+/* Section 2 — Cordial Invitation, Hosts & Couple Photo Gallery */
 .main-group-meet {
-  padding: 432px 0 36px;
-  gap: 12px;
+  padding: 432px 0 10px;
+  gap: 16px;
+}
+
+.gallery-wheel img {
+  object-position: 50% 12%;
+}
+
+.main-couple-photo img {
+  object-position: 50% 6% !important;
+}
+
+html[lang="kn"] .type-a-little-glimpse-of {
+  font-family: "Kannada Serif", serif !important;
+  font-size: 22px;
+  font-weight: 600;
+  line-height: 1.38;
 }
 
 html[lang="kn"] .type-meet-thebride-groom {

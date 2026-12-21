@@ -542,3 +542,21 @@ html[lang="kn"] .type-the-countdownto-forever-begins {
   line-height: 1.45;
   text-align: center;
 }
+
+/* Minimal touch/tap flower petal burst overlay */
+.touch-petal-layer {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+  z-index: 1200;
+}
+
+.touch-petal {
+  position: absolute;
+  height: auto;
+  pointer-events: none;
+  user-select: none;
+  will-change: transform, opacity;
+  filter: drop-shadow(0 1px 2px rgba(95, 37, 15, 0.16));
+}

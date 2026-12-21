@@ -235,8 +235,68 @@
   },{rootMargin:'100px'});
   [sky,cloth,arch,bells[0].button].forEach(el=>observer.observe(el));
   document.addEventListener('visibilitychange',wake);
+  // Minimal subtle flower petals on touch / click anywhere
+  const petalLayer = document.createElement('div');
+  petalLayer.className = 'touch-petal-layer';
+  petalLayer.setAttribute('aria-hidden', 'true');
+  document.body.appendChild(petalLayer);
+  const TOUCH_PETALS = [
+    'assets/images/c5ffc8f8071bf9d5.png',
+    'assets/images/c5ffc8f8071bf9d5.png',
+    'assets/images/191da7b849b4a5ad.png',
+    'assets/images/888814fec15a85ae.png'
+  ];
+  let lastTouchBurst = 0;
+
+  function spawnTouchPetals(x, y) {
+    if (reducedMotion.matches) return;
+    const now = performance.now();
+    if (now - lastTouchBurst < 90) return;
+    lastTouchBurst = now;
+    if (petalLayer.children.length >= 18) return;
+
+    const count = 3 + (Math.random() > 0.65 ? 1 : 0);
+    for (let i = 0; i < count; i++) {
+      const img = document.createElement('img');
+      img.className = 'touch-petal';
+      img.alt = '';
+      img.decoding = 'async';
+      img.src = TOUCH_PETALS[Math.floor(Math.random() * TOUCH_PETALS.length)];
+      const size = random(10, 15);
+      img.style.width = size.toFixed(1) + 'px';
+      img.style.left = x + 'px';
+      img.style.top = y + 'px';
+      petalLayer.appendChild(img);
+
+      const angle = random(-Math.PI, Math.PI);
+      const spreadX = Math.cos(angle) * random(10, 26);
+      const liftY = random(-12, -3);
+      const dropY = random(24, 48);
+      const rotStart = random(-35, 35);
+      const rotEnd = rotStart + random(-95, 95);
+      const anim = img.animate([
+        { transform: `translate(-50%, -50%) scale(0.45) rotate(${rotStart}deg)`, opacity: 0 },
+        { transform: `translate(calc(-50% + ${(spreadX * 0.45).toFixed(1)}px), calc(-50% + ${liftY.toFixed(1)}px)) scale(1) rotate(${((rotStart + rotEnd) * 0.4).toFixed(0)}deg)`, opacity: 0.88, offset: 0.28 },
+        { transform: `translate(calc(-50% + ${spreadX.toFixed(1)}px), calc(-50% + ${dropY.toFixed(1)}px)) scale(0.85) rotate(${rotEnd.toFixed(0)}deg)`, opacity: 0 }
+      ], {
+        duration: random(900, 1300),
+        delay: i * 35,
+        easing: 'cubic-bezier(.22,.61,.36,1)',
+        fill: 'forwards'
+      });
+      anim.finished.then(() => img.remove(), () => img.remove());
+    }
+  }
+
+  document.addEventListener('pointerdown', e => {
+    if (e.button && e.button !== 0) return;
+    if (typeof e.clientX === 'number' && typeof e.clientY === 'number') {
+      spawnTouchPetals(e.clientX, e.clientY);
+    }
+  }, { passive: true });
+
   reducedMotion.addEventListener('change',()=>{
-    document.querySelectorAll('.loose-petal').forEach(petal=>petal.remove());
+    document.querySelectorAll('.loose-petal, .touch-petal').forEach(petal=>petal.remove());
     wake();
   });
   flag.onload=wake;

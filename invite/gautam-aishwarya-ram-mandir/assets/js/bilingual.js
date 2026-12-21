@@ -33,7 +33,19 @@
       meetHeading: 'ಮದುವೆಯ ಮಮತೆಯ ಕರೆಯೋಲೆ',
       galleryLine1: 'ಒಲವಿನ ಸುಂದರ',
       galleryLine2: 'ಕ್ಷಣಗಳು',
-      storyCopy: 'ಸಪ್ರೇಮ ವಂದನೆಗಳು. ಅಭಿಜಿತ್ ಲಗ್ನದ ಶುಭಮುಹೂರ್ತದಲ್ಲಿ ನೆರವೇರಲಿರುವ ಮಾಂಗಲ್ಯಧಾರಣ ಹಾಗೂ ಅಕ್ಷತಾರೋಪಣ ಶುಭ ಮಂಗಳ ಕಾರ್ಯಕ್ಕೆ ತಾವು ಸಹಕುಟುಂಬ ಪರಿವಾರ ಸಮೇತ ಆಗಮಿಸಿ ನವ ವಧು-ವರರಿಗೆ ಶುಭ ಹಾರೈಸಬೇಕಾಗಿ ವಿನಂತಿ. ತಮ್ಮ ಆಗಮನಾಭಿಲಾಷಿಗಳು: ಶ್ರೀಮತಿ ಸುಜಾತಾ ಕೋಂ ಪ್ರಕಾಶ ದೊಡವಾಡ · ದೊಡವಾಡ, ದೊಡಮನಿ, ಕಿತ್ತೂರ, ಉಳ್ಳಿಕಾಶಿ, ತೆಲಗಾವಿ, ಬೆಳಗಲಿ ಹಾಗೂ ಕಾಂಬಳೆ ಬಂಧುಗಳು.',
+      storyCopy: 'ಸಪ್ರೇಮ ವಂದನೆಗಳು. ಶ್ರೀ ಕುಲದೇವತಾ ಅನುಗ್ರಹದಿಂದ ಹಾಗೂ ಗುರು-ಹಿರಿಯರ ಕೃಪಾಶೀರ್ವಾದದಿಂದ ನಮ್ಮ ಮನೆಯಲ್ಲಿ ಅಭಿಜಿತ್ ಲಗ್ನದ ಶುಭಮುಹೂರ್ತದಲ್ಲಿ ನೆರವೇರಲಿರುವ ಮಾಂಗಲ್ಯಧಾರಣ ಹಾಗೂ ಅಕ್ಷತಾರೋಪಣ ಶುಭ ಮಂಗಳ ಕಾರ್ಯಕ್ಕೆ ತಾವು ಸಹಕುಟುಂಬ ಪರಿವಾರ ಸಮೇತ ಆಗಮಿಸಿ ನವ ವಧು-ವರರಿಗೆ ಶುಭ ಹಾರೈಸಬೇಕಾಗಿ ವಿನಂತಿ.',
+      hostsHeading: 'ತಮ್ಮ ಆಗಮನಾಭಿಲಾಷಿಗಳು',
+      hostsLead: 'ಶ್ರೀಮತಿ ಸುಜಾತಾ ಕೋಂ. ಪ್ರಕಾಶ ದೊಡವಾಡ',
+      hostsList: [
+        'ಶ್ರೀ ಮಂಜುನಾಥ ಶಿವರುದ್ರಪ್ಪ ದೊಡವಾಡ',
+        'ಶ್ರೀ ಕರಿಸ್ವಾಮಿ ಶಿವರುದ್ರಪ್ಪ ದೊಡವಾಡ',
+        'ಶ್ರೀಮತಿ ಸುಮಿತ್ರಾ ಮಂ. ದೊಡವಾಡ',
+        'ಶ್ರೀಮತಿ ಸುವರ್ಣಾ ಕ. ದೊಡವಾಡ'
+      ],
+      hostsClans: 'ದೊಡವಾಡ, ದೊಡಮನಿ, ಕಿತ್ತೂರ, ಉಳ್ಳಿಕಾಶಿ, ತೆಲಗಾವಿ, ಬೆಳಗಲಿ ಹಾಗೂ ಕಾಂಬಳೆ ಬಂಧುಗಳು',
+      welcomeHeading: 'ವಿಶೇಷ ಸ್ವಾಗತ :',
+      welcomeLine1: 'ಸಂಜನಾ, ಸಾಗರ, ಗಣೇಶ, ಕಾರ್ತಿಕ್, ಹಷ್ವೀತ,',
+      welcomeLine2: 'ಮನೋಜ, ರಂಜನಾ, ಚೈತ್ರಾ, ವೈಭವ',
       mapHeading: 'ವಿವಾಹ ಸ್ಥಳ',
       venueTitle: 'ಅಕ್ಕನ ಬಳಗ ಕಲ್ಯಾಣ ಮಂಟಪ',
       venueAddress: 'ಸ್ವಿಮ್ಮಿಂಗ್ ಪೂಲ್, ಕೋರ್ಟ ಸರ್ಕಲ್ ಹತ್ತಿರ, ಧಾರವಾಡ, ಕರ್ನಾಟಕ 580001',
@@ -87,7 +99,19 @@
       meetHeading: 'Cordial Wedding Invitation',
       galleryLine1: 'A little glimpse of',
       galleryLine2: 'our forever',
-      storyCopy: 'With warm regards, we joyfully invite you and your family to grace the auspicious Abhijit Lagna Muhurta of Goutam & Aishwarya and shower them with your blessings. Warm Hosts: Smt. Sujata Pr. Dodawad along with the Dodawad, Dodamani, Kittur, Ullikashi, Telagavi, Belagali & Kamble families.',
+      storyCopy: 'With warm regards, by the grace of Shri Kuladevata and the blessings of our elders, we joyfully invite you and your family to attend the sacred auspicious Abhijit Lagna Muhurta uniting Goutam & Aishwarya in marriage and shower them with your blessings.',
+      hostsHeading: 'Awaiting Your Presence',
+      hostsLead: 'Smt. Sujata W/o Prakash Dodawad',
+      hostsList: [
+        'Shri Manjunath Shivarudrappa Dodawad',
+        'Shri Kariswami Shivarudrappa Dodawad',
+        'Smt. Sumitra M. Dodawad',
+        'Smt. Suvarna K. Dodawad'
+      ],
+      hostsClans: 'Dodawad, Dodamani, Kittur, Ullikashi, Telagavi, Belagali & Kamble families',
+      welcomeHeading: 'Special Welcome:',
+      welcomeLine1: 'Sanjana, Sagara, Ganesha, Karthik, Hashveetha,',
+      welcomeLine2: 'Manoj, Ranjana, Chaitra, Vaibhav',
       mapHeading: 'Wedding Venue & Directions',
       venueTitle: 'Akkana Balaga Kalyana Mantapa',
       venueAddress: 'Near Municipal Swimming Pool, Court Circle, Dharwad, Karnataka 580001',
@@ -204,6 +228,17 @@
         window.__refreshStoryWords();
       }
     }
+
+    setText('.hosts-heading', t.hostsHeading);
+    setText('.hosts-lead', t.hostsLead);
+    const hostItems = document.querySelectorAll('.hosts-grid .host-item');
+    t.hostsList.forEach((txt, i) => {
+      if (hostItems[i]) hostItems[i].textContent = txt;
+    });
+    setText('.hosts-clans', t.hostsClans);
+    setText('.welcome-heading', t.welcomeHeading);
+    const welcomeEl = document.querySelector('.welcome-names');
+    if (welcomeEl) welcomeEl.innerHTML = `${t.welcomeLine1}<br>${t.welcomeLine2}`;
 
     setText('.map-heading .type-looking-forward-to-see-you', t.mapHeading);
     setText('.venue-title', t.venueTitle);

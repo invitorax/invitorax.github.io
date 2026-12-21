@@ -416,8 +416,97 @@ html[lang="kn"] .type-meet-thebride-groom {
 }
 
 html[lang="kn"] .story-copy {
-  font-size: 12.3px;
+  font-size: 12.6px;
+  line-height: 1.62;
+}
+
+/* Cordial Hosts & Special Welcome Plaque */
+.hosts-welcome-card {
+  width: calc(100% - 36px);
+  max-width: 356px;
+  margin: 10px auto 6px;
+  padding: 18px 14px 16px;
+  border-radius: 18px;
+  background: linear-gradient(180deg, rgba(255, 249, 238, 0.96) 0%, rgba(253, 240, 217, 0.94) 100%);
+  border: 1.5px solid rgba(196, 134, 53, 0.72);
+  box-shadow: 0 0 0 3px rgba(255, 245, 228, 0.72), 0 10px 26px rgba(95, 37, 15, 0.12);
+  text-align: center;
+  color: #5f250f;
+}
+
+.hosts-heading {
+  font-size: 14px;
+  font-weight: 700;
+  color: #5f250f;
+  margin-bottom: 6px;
+}
+
+.hosts-lead {
+  font-size: 13.5px;
+  font-weight: 700;
+  color: #a63418;
+  line-height: 1.45;
+  margin-bottom: 8px;
+}
+
+.hosts-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 6px 10px;
+  margin-bottom: 10px;
+}
+
+.host-item {
+  font-size: 11.4px;
+  font-weight: 600;
+  color: #9e2d14;
+  line-height: 1.42;
+  word-break: keep-all;
+}
+
+.hosts-clans {
+  font-size: 11.5px;
+  line-height: 1.48;
+  color: #6b3818;
+}
+
+.hosts-divider {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 11px auto 9px;
+  color: #c28336;
+  font-size: 11px;
+}
+
+.hosts-divider::before,
+.hosts-divider::after {
+  content: "";
+  flex: 1;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(194, 131, 54, 0.65), transparent);
+}
+
+.welcome-heading {
+  font-size: 13.5px;
+  font-weight: 700;
+  color: #5f250f;
+  margin-bottom: 5px;
+}
+
+.welcome-names {
+  font-size: 12.2px;
+  font-weight: 600;
+  color: #a63418;
   line-height: 1.58;
+}
+
+html[lang="kn"] .hosts-welcome-card {
+  font-family: "Kannada Serif", serif;
+}
+
+html[lang="en"] .hosts-welcome-card {
+  font-family: "Minion Pro Semibold", Georgia, serif;
 }
 
 /* Section 3 — Location, RSVP & Countdown */

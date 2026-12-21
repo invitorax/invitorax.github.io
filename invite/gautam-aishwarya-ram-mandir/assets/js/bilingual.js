@@ -252,4 +252,45 @@
   const params = new URLSearchParams(window.location.search);
   const initialLang = params.get('lang') === 'en' || window.location.hash === '#en' ? 'en' : 'kn';
   applyLanguage(initialLang);
+
+  // Interactive couple portrait switcher inside the ornate Ram Mandir arch frame
+  const featuredImg = document.getElementById('featured-couple-img');
+  const thumbs = [...document.querySelectorAll('.portrait-thumb')];
+  if (featuredImg && thumbs.length) {
+    function selectPortrait(btn) {
+      const nextSrc = btn.dataset.src;
+      const nextPos = btn.dataset.pos || '50% 10%';
+      if (!nextSrc || featuredImg.getAttribute('src') === nextSrc) {
+        thumbs.forEach(t => {
+          const active = t === btn;
+          t.classList.toggle('is-active', active);
+          t.setAttribute('aria-pressed', String(active));
+        });
+        return;
+      }
+      featuredImg.style.opacity = '0.35';
+      featuredImg.src = nextSrc;
+      featuredImg.style.objectPosition = nextPos;
+      requestAnimationFrame(() => { featuredImg.style.opacity = '1'; });
+      thumbs.forEach(t => {
+        const active = t === btn;
+        t.classList.toggle('is-active', active);
+        t.setAttribute('aria-pressed', String(active));
+      });
+    }
+    thumbs.forEach(btn => btn.addEventListener('click', () => selectPortrait(btn)));
+
+    // Also let clicking any spinning wheel thumbnail showcase that portrait large
+    document.querySelectorAll('.gallery-wheel figure img').forEach(img => {
+      img.style.cursor = 'pointer';
+      img.addEventListener('click', () => {
+        const src = img.getAttribute('src');
+        const match = thumbs.find(t => t.dataset.src === src);
+        if (match) {
+          selectPortrait(match);
+          featuredImg.closest('.couple-photo-venue-background')?.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        }
+      });
+    });
+  }
 })();

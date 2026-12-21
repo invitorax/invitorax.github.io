@@ -259,16 +259,127 @@ html[lang="kn"] .type-mark-your-calendars-we-can-t-wait-to {
 
 /* Section 2 — Cordial Invitation, Hosts & Couple Photo Gallery */
 .main-group-meet {
-  padding: 432px 0 10px;
+  padding: 432px 0 18px;
   gap: 16px;
 }
 
+.gallery-stage {
+  --photo: 86px;
+  height: 332px;
+}
+
 .gallery-wheel img {
-  object-position: 50% 12%;
+  object-position: 50% 10%;
+  border-radius: 15px;
+  border: 2.5px solid #fff8ec;
+  box-shadow: 0 0 0 1.2px rgba(183, 120, 44, 0.72), 0 8px 20px rgba(95, 37, 15, 0.22);
+}
+
+.couple-photo-venue-background {
+  padding: 26px 32px 8px;
+  overflow: visible;
+}
+
+.royal-portrait-shell {
+  position: relative;
+  width: 100%;
+  max-width: 342px;
+  margin-inline: auto;
+}
+
+.arch-crown-ornament {
+  position: absolute;
+  top: -19px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 138px;
+  height: 36px;
+  z-index: 6;
+  pointer-events: none;
+  filter: drop-shadow(0 2px 4px rgba(95, 37, 15, 0.2));
+}
+
+.royal-portrait-gold {
+  padding: 4.5px;
+  border-radius: 185px 185px 28px 28px;
+  background: linear-gradient(145deg, #b8732a 0%, #f5d896 28%, #c98635 55%, #f7e1aa 78%, #9b5b1a 100%);
+  box-shadow: 0 18px 38px rgba(95, 37, 15, 0.2), 0 3px 10px rgba(164, 102, 34, 0.22);
+}
+
+.royal-portrait-mat {
+  padding: 8px;
+  border-radius: 180px 180px 23px 23px;
+  background: linear-gradient(180deg, #fff8ec 0%, #fff1dc 100%);
+  box-shadow: inset 0 0 0 1.5px rgba(196, 134, 53, 0.78), inset 0 2px 10px rgba(110, 55, 4, 0.1);
+}
+
+.main-couple-photo {
+  position: relative !important;
+  top: auto !important;
+  left: auto !important;
+  width: 100%;
+  height: auto !important;
+  aspect-ratio: 4 / 4.35;
+  border-radius: 172px 172px 16px 16px;
+  overflow: hidden;
+  background: #f5e2c8;
+  box-shadow: inset 0 0 0 1.5px rgba(169, 106, 38, 0.55);
+}
+
+.main-couple-photo::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  box-shadow: inset 0 0 0 2px rgba(242, 207, 126, 0.72), inset 0 0 18px rgba(70, 28, 6, 0.14);
+  pointer-events: none;
+  z-index: 3;
 }
 
 .main-couple-photo img {
-  object-position: 50% 6% !important;
+  object-position: 50% 8%;
+}
+
+.portrait-switcher {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 10px;
+  margin-top: 16px;
+}
+
+.portrait-thumb {
+  width: 50px;
+  height: 50px;
+  padding: 2px;
+  border-radius: 14px;
+  border: 1.5px solid rgba(183, 120, 44, 0.55);
+  background: #fff7e9;
+  cursor: pointer;
+  overflow: hidden;
+  opacity: 0.78;
+  transition: transform 0.18s ease, opacity 0.18s ease, border-color 0.18s ease, box-shadow 0.18s ease;
+}
+
+.portrait-thumb img {
+  width: 100%;
+  height: 100%;
+  display: block;
+  object-fit: cover;
+  object-position: 50% 10%;
+  border-radius: 11px;
+}
+
+.portrait-thumb:hover {
+  opacity: 1;
+  transform: translateY(-2px);
+}
+
+.portrait-thumb.is-active {
+  opacity: 1;
+  border-color: #9e5614;
+  box-shadow: 0 0 0 2px #f2cd7c, 0 6px 14px rgba(95, 37, 15, 0.22);
+  transform: translateY(-2px);
 }
 
 html[lang="kn"] .type-a-little-glimpse-of {

@@ -126,11 +126,16 @@ html[lang="kn"] .type--detail {
 }
 
 .family-details {
-  max-width: 346px;
+  max-width: 314px;
   height: auto;
-  min-height: 390px;
+  min-height: 365px;
   gap: 7px;
   padding-top: 6px;
+}
+
+.groom-parents-name,
+.bride-degree-line {
+  display: none !important;
 }
 
 .groom-name .type-akash-detail,
@@ -223,16 +228,16 @@ html[lang="kn"] .type-with {
 }
 
 .event-5 {
-  width: 248px;
-  min-height: 378px;
-  padding: 60px 22px 104px;
+  width: 268px;
+  min-height: 408px;
+  padding: 62px 24px 112px;
 }
 
 .e5-data {
   height: auto;
-  min-height: 185px;
+  min-height: 196px;
   overflow: visible;
-  gap: 9px;
+  gap: 8px;
 }
 
 .event-5-title {
@@ -416,14 +421,14 @@ html[lang="kn"] .type-meet-thebride-groom {
 }
 
 html[lang="kn"] .story-copy {
-  font-size: 12.6px;
-  line-height: 1.62;
+  font-size: 11.7px;
+  line-height: 1.54;
 }
 
 /* Cordial Hosts & Special Welcome Plaque */
 .hosts-welcome-card {
-  width: calc(100% - 36px);
-  max-width: 356px;
+  width: calc(100% - 34px);
+  max-width: 364px;
   margin: 10px auto 6px;
   padding: 18px 14px 16px;
   border-radius: 18px;
@@ -434,8 +439,16 @@ html[lang="kn"] .story-copy {
   color: #5f250f;
 }
 
-.hosts-heading {
-  font-size: 14px;
+.blessing-verse {
+  font-size: 11.8px;
+  font-weight: 600;
+  color: #7c3814;
+  line-height: 1.58;
+}
+
+.hosts-heading,
+.wishes-heading {
+  font-size: 13.8px;
   font-weight: 700;
   color: #5f250f;
   margin-bottom: 6px;

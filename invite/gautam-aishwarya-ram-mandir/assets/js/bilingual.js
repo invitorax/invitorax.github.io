@@ -12,7 +12,7 @@
       groomDisplay: 'ಗೌತಮ್',
       joiningDisplay: 'ಜೊತೆ',
       brideDisplay: 'ಐಶ್ವರ್ಯ',
-      blessingKula: '॥ ಶ್ರೀ ಓಂ ನಮಃ ಶಿವಾಯ ॥ · ॥ ಶ್ರೀ ರೇಣುಕಾದೇವಿ ಪ್ರಸನ್ನ ॥',
+      blessingKula: '॥ ಶ್ರೀ ಓಂ ನಮಃ ಶಿವಾಯ ॥<br>॥ ಶ್ರೀ ರೇಣುಕಾದೇವಿ ಪ್ರಸನ್ನ ॥',
       shlok1: 'ವಕ್ರತುಂಡ ಮಹಾಕಾಯ ಸೂರ್ಯಕೋಟಿ ಸಮಪ್ರಭ ।',
       shlok2: 'ನಿರ್ವಿಘ್ನಂ ಕುರು ಮೇ ದೇವ ಸರ್ವಕಾರ್ಯೇಷು ಸರ್ವದಾ ॥',
       heavenlyHeading: 'ಶ್ರೀ ಕುಲದೇವತಾ ಅನುಗ್ರಹ ಹಾಗೂ ಗುರು-ಹಿರಿಯರ ಕೃಪಾಶೀರ್ವಾದದಿಂದ',
@@ -82,7 +82,7 @@
       groomDisplay: 'Goutam',
       joiningDisplay: 'weds',
       brideDisplay: 'Aishwarya',
-      blessingKula: '|| Shri Om Namah Shivaya || · || Shri Renukadevi Prasanna ||',
+      blessingKula: '|| Shri Om Namah Shivaya ||<br>|| Shri Renukadevi Prasanna ||',
       shlok1: 'Vakratunda Mahakaya Suryakoti Samaprabha |',
       shlok2: 'Nirvighnam Kuru Me Deva Sarvakaryeshu Sarvada ||',
       heavenlyHeading: 'By the Grace of Shri Kuladevata & Blessings of Elders',
@@ -201,7 +201,8 @@
     const shlokBox = document.querySelector('.vakratunda-shlok');
     if (shlokBox) {
       shlokBox.setAttribute('lang', safeLang);
-      setText('.blessing-kula-line', t.blessingKula);
+      const blessingEl = document.querySelector('.blessing-kula-line');
+      if (blessingEl) blessingEl.innerHTML = t.blessingKula;
       setText('.shlok-line-1', t.shlok1);
       setText('.shlok-line-2', t.shlok2);
     }

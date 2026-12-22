@@ -33,6 +33,30 @@ html.temple-gate-locked {
   isolation: isolate;
 }
 
+@media (max-width: 520px) and (orientation: portrait) {
+  .gate-stage {
+    width: 100vw;
+  }
+}
+
+.gate-ext {
+  position: absolute;
+  left: 0;
+  width: 100%;
+  height: auto;
+  z-index: 1;
+  pointer-events: none;
+  user-select: none;
+}
+
+.gate-ext-top {
+  bottom: calc(100% - 1px);
+}
+
+.gate-ext-bottom {
+  top: calc(100% - 1px);
+}
+
 .temple-gate:is([data-phase="opening"], [data-phase="revealing"]) .gate-stage::before {
   content: "";
   position: absolute;
@@ -47,6 +71,11 @@ html.temple-gate-locked {
   width: 100%;
   height: 100%;
   pointer-events: none;
+  z-index: 2;
+}
+
+.gate-frame {
+  z-index: 3;
 }
 
 .gate-stage img {
@@ -65,6 +94,7 @@ html.temple-gate-locked {
   width: 32.5186%;
   height: 67.8828%;
   backface-visibility: hidden;
+  z-index: 2;
 }
 .gate-leaf-left {
   left: 17.5345%;
@@ -88,6 +118,7 @@ html.temple-gate-locked {
   transform-origin: 50.2% 50.2%;
   visibility: hidden;
   pointer-events: none;
+  z-index: 4;
 }
 .gate-flower-art img {
   position: absolute;
@@ -100,10 +131,11 @@ html.temple-gate-locked {
 .gate-trigger {
   position: absolute;
   inset: 0;
+  z-index: 5;
   display: flex;
   align-items: flex-end;
   justify-content: center;
-  padding: 0 12px max(16px, env(safe-area-inset-bottom));
+  padding: 0 12px max(22px, env(safe-area-inset-bottom));
   border: 0;
   background: transparent;
   cursor: pointer;

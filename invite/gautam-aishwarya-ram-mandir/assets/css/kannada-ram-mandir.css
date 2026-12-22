@@ -12,11 +12,11 @@
   font-display: swap;
 }
 
-/* Floating Language Toggle button (accessible before & after gate opens) */
-.lang-toggle {
+/* Floating Language & Music Toggle buttons */
+.lang-toggle,
+.music-toggle {
   position: fixed;
   top: max(12px, env(safe-area-inset-top));
-  right: max(12px, env(safe-area-inset-right));
   z-index: 1050;
   display: inline-flex;
   align-items: center;
@@ -38,15 +38,48 @@
   transition: transform 0.16s ease, background-color 0.2s ease, box-shadow 0.2s ease;
 }
 
-.lang-toggle:hover {
+.lang-toggle {
+  right: max(12px, env(safe-area-inset-right));
+}
+
+.music-toggle {
+  left: max(12px, env(safe-area-inset-left));
+}
+
+.music-toggle[hidden] {
+  display: none;
+}
+
+.music-toggle.is-playing {
+  border-color: #f4cd80;
+  box-shadow: 0 4px 18px rgba(176, 108, 22, 0.45);
+}
+
+.music-icon {
+  flex: none;
+  color: #f5cd7e;
+}
+
+.lang-toggle:hover,
+.music-toggle:hover {
   background: #4e2208;
   transform: translateY(-1px);
   box-shadow: 0 6px 20px rgba(38, 16, 4, 0.42);
 }
 
-.lang-toggle:focus-visible {
+.lang-toggle:focus-visible,
+.music-toggle:focus-visible {
   outline: 2px solid #ffd886 !important;
   outline-offset: 2px;
+}
+
+@media (max-width: 520px) {
+  .lang-toggle,
+  .music-toggle {
+    min-height: 36px;
+    padding: 7px 12px;
+    font-size: 12.5px;
+  }
 }
 
 /* English display sizing safeguard for Goutam & Aishwarya */

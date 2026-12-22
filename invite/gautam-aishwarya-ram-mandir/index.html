@@ -18,7 +18,7 @@
   <link rel="stylesheet" href="assets/css/invitation.css">
   <link rel="stylesheet" href="assets/css/layout.css">
   <link rel="stylesheet" href="assets/css/temple-gate.css">
-  <link rel="stylesheet" href="assets/css/kannada-ram-mandir.css?v=9">
+  <link rel="stylesheet" href="assets/css/kannada-ram-mandir.css?v=10">
   <link rel="preload" as="image" href="assets/images/temple-doors.webp">
   <script src="assets/js/opening-state.js"></script>
   
@@ -32,6 +32,8 @@
 </head>
 <body>
 <button id="lang-toggle" class="lang-toggle" type="button" aria-label="Switch language to English">English</button>
+<audio id="wedding-song" src="assets/audio/wedding-song.mp3" loop preload="metadata"></audio>
+<button id="music-toggle" class="music-toggle" type="button" aria-label="ಮದುವೆ ಹಾಡನ್ನು ನಿಲ್ಲಿಸಿ" aria-pressed="false" hidden>ಹಾಡು ನಿಲ್ಲಿಸಿ</button>
 <div class="temple-gate" role="dialog" aria-modal="true" aria-label="ದೇವಾಲಯದ ಬಾಗಿಲು" hidden>
   <div class="gate-stage">
     <img class="gate-image" src="assets/images/temple-doors.webp" width="941" height="1672" fetchpriority="high" alt="">
@@ -373,5 +375,6 @@
 <script src="assets/js/effects.js?v=6"></script>
 <script src="assets/js/venue-and-rsvp.js?v=5"></script>
 <script src="assets/js/bilingual.js?v=8"></script>
+<script src="assets/js/music.js?v=1"></script>
 </body>
 </html>

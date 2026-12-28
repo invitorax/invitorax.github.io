@@ -62,7 +62,7 @@
 
 @font-face { font-family: "Tiro Devanagari Marathi"; src: url("../fonts/69974d81ae5107f6.woff2"); font-display: swap; font-style: normal; font-weight: 400 }
 @font-face { font-family: "Tiro Devanagari Marathi"; src: url("../fonts/0b2033a3a39ef189.woff2"); font-display: swap; font-style: italic; font-weight: 400 }
-@font-face { font-family: "Carattere"; src: url("../fonts/4e621bc542e17249.woff2"); font-style: normal; font-weight: 400 }
+@font-face { font-family: "Carattere"; src: url("../fonts/4e621bc542e17249.woff2"); font-display: swap; font-style: normal; font-weight: 400 }
 @font-face { font-family: "Gelgira Regular"; src: url("../fonts/55b01ab7932b31de.woff2"); font-display: swap; font-style: normal; font-weight: 400 }
 @font-face { font-family: "Omeliana Regular"; src: url("../fonts/91d320a69a05bcb8.woff2"); font-display: swap; font-style: normal; font-weight: 400 }
 @font-face { font-family: "Minion Pro Bold"; src: url("../fonts/cc8fa34a35bc6e35.woff2"); font-display: swap; font-style: normal; font-weight: 700 }

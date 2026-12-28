@@ -8,11 +8,11 @@
   const birdsContext = sky.getContext('2d');
   const clothContext = cloth.getContext('2d');
   const flag = new Image();
-  flag.src = 'assets/images/7f76c47fb9512440.webp';
+  flag.src = 'assets/images/7f76c47fb9512440.webp?v=2';
   const random = (low,high) => low+Math.random()*(high-low);
   const bells = [...document.querySelectorAll('.ring-bell')].map((button,index)=>({
     button,index,angle:0,velocity:0,hover:0,tap:0,tapUntil:0,near:false,
-    sound:new Audio('assets/audio/fb2bc882557a51fb.mp3'),lastSound:-Infinity
+    sound:new Audio('assets/audio/fb2bc882557a51fb.mp3?v=2'),lastSound:-Infinity
   }));
   const flock = Array.from({length:20},()=>({
     x:random(-175,175),y:random(-175,175),z:random(-175,175),
@@ -136,7 +136,7 @@
     for(let i=0;i<count;i++) {
       if(stem.querySelectorAll('.loose-petal').length>=9) break;
       const petal=new Image();
-      petal.src='assets/images/c5ffc8f8071bf9d5.png';
+      petal.src='assets/images/c5ffc8f8071bf9d5.webp';
       petal.alt='';
       petal.className='loose-petal';
       petal.setAttribute('aria-hidden','true');
@@ -241,10 +241,10 @@
   petalLayer.setAttribute('aria-hidden', 'true');
   document.body.appendChild(petalLayer);
   const TOUCH_PETALS = [
-    'assets/images/c5ffc8f8071bf9d5.png',
-    'assets/images/c5ffc8f8071bf9d5.png',
-    'assets/images/191da7b849b4a5ad.png',
-    'assets/images/888814fec15a85ae.png'
+    'assets/images/c5ffc8f8071bf9d5.webp',
+    'assets/images/c5ffc8f8071bf9d5.webp',
+    'assets/images/191da7b849b4a5ad.webp',
+    'assets/images/888814fec15a85ae.webp'
   ];
   let lastTouchBurst = 0;
 

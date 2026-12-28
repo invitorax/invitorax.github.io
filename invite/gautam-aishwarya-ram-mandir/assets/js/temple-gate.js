@@ -11,9 +11,32 @@
   const lotus = gate.querySelector('.gate-flower-art');
   const recess = gate.querySelector('.gate-recess');
   const swingDuration = 2150;
-  const artworkReady = Promise.allSettled([...gate.querySelectorAll('img')].map(image => image.decode()));
   const coverImages = invitation.querySelectorAll('.sky-clound-sun-bird-bell img, .temple-background img');
-  const coverReady = Promise.allSettled([document.fonts.ready, ...Array.from(coverImages, image => image.decode())]);
+  let artworkReady;
+  let coverReady;
+  function promoteCoverImages() {
+    for (const img of coverImages) {
+      if (img.dataset.src && !img.getAttribute('src')) {
+        img.src = img.dataset.src;
+        img.removeAttribute('data-src');
+      }
+    }
+  }
+  function ensureArtworkReady() {
+    return (artworkReady ||= Promise.allSettled([...gate.querySelectorAll('img')].map(image => image.decode())));
+  }
+  function ensureCoverReady() {
+    promoteCoverImages();
+    return (coverReady ||= Promise.allSettled([document.fonts.ready, ...Array.from(coverImages, image => image.decode())]));
+  }
+  window.addEventListener('load', () => {
+    const warm = () => {
+      ensureArtworkReady();
+      ensureCoverReady();
+    };
+    if ('requestIdleCallback' in window) window.requestIdleCallback(warm, {timeout: 1200});
+    else window.setTimeout(warm, 60);
+  }, {once: true});
 
   history.scrollRestoration = 'manual';
   root.classList.add('temple-gate-locked');
@@ -37,7 +60,8 @@
 
     try {
       if (!gate.animate) return;
-      await artworkReady;
+      const coverPromise = ensureCoverReady();
+      await ensureArtworkReady();
 
       gate.dataset.phase = 'unlocking';
       await lotus.animate([
@@ -46,7 +70,7 @@
         {transform: 'rotate(360deg)', filter: 'brightness(1)'}
       ], {duration: 1850, fill: 'forwards'}).finished;
 
-      await coverReady;
+      await coverPromise;
       // Align the live cover with the arch before the leaves uncover it.
       const doorway = stage.getBoundingClientRect();
       const cover = invitation.getBoundingClientRect();

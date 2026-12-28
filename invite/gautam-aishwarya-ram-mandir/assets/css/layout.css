@@ -135,12 +135,12 @@ html:not(.motion-enabled) *, html:not(.motion-enabled) *::before, html:not(.moti
 .fall-path, .falling-piece { display:block; }
 .fall-path { position:absolute; top:-28px; left:var(--x); width:var(--size); opacity:0; }
 .falling-piece { width:100%; aspect-ratio:1; background: center / contain no-repeat; }
-.falling-piece.petal { background-image:url("../images/c5ffc8f8071bf9d5.png"); aspect-ratio:386/318; }
-.falling-piece.rose { background-image:url("../images/191da7b849b4a5ad.png"); }
-.falling-piece.marigold { background-image:url("../images/888814fec15a85ae.png"); }
+.falling-piece.petal { background-image:url("../images/c5ffc8f8071bf9d5.webp"); aspect-ratio:386/318; }
+.falling-piece.rose { background-image:url("../images/191da7b849b4a5ad.webp"); }
+.falling-piece.marigold { background-image:url("../images/888814fec15a85ae.webp"); }
 .falling-piece.leaf {
   /* Isolate the upper olive leaf from the same painted sprig used in the arch. */
-  aspect-ratio:91/126; background-image:url("../images/67543c9d969d2588.png");
+  aspect-ratio:91/126; background-image:url("../images/67543c9d969d2588.webp");
   background-size:454% auto; background-position:89% 1.1%;
   clip-path:polygon(0 45%,8% 29%,28% 13%,67% 2%,100% 0,88% 11%,89% 39%,85% 62%,64% 82%,36% 100%,23% 89%,11% 72%);
 }

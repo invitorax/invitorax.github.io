@@ -131,7 +131,7 @@ html[lang="kn"] .timer-unit {
 .blessing-kula-line {
   font-weight: 700 !important;
   font-size: 12.2px !important;
-  color: #8f3e12 !important;
+  color: #5a1f08 !important;
   margin-bottom: 4px !important;
   letter-spacing: 0.015em;
   line-height: 1.5 !important;
@@ -146,12 +146,15 @@ html[lang="kn"] .blessing-kula-line {
 .type--detail {
   font-size: 11px;
   line-height: 1.4;
+  color: #4d1c08 !important;
+  font-weight: 600;
 }
 
 html[lang="kn"] .type--detail {
   font-family: "Kannada Serif", serif;
   font-size: 10.6px;
   line-height: 1.48;
+  font-weight: 600;
 }
 
 /* Family details area inside temple arch */
@@ -187,6 +190,7 @@ html[lang="kn"] .type--detail {
   font-size: calc(1rem * 1.45);
   line-height: 1.28;
   font-weight: 700;
+  color: #7e2408 !important;
 }
 
 html[lang="en"] .groom-name .type-akash-detail,
@@ -211,6 +215,19 @@ html[lang="kn"] .bride-name .type-akash-detail {
 .type-g-s-o-shri-rajmani-pathak-smt-ambika {
   font-size: 11.6px;
   line-height: 1.46;
+  color: #4d1c08 !important;
+  font-weight: 600;
+}
+
+.type-with-the-heavenly-blessings-from {
+  color: #451806 !important;
+  font-weight: 700;
+}
+
+.joining-word .type-with,
+.joining-word .type-with mark {
+  color: #7e2c0b !important;
+  font-weight: 700;
 }
 
 html[lang="kn"] .bride-parents {
@@ -462,18 +479,30 @@ html[lang="kn"] .type-meet-thebride-groom {
 .meet-story-text {
   top: 50%;
   left: 50%;
-  width: 274px;
+  width: 288px;
   transform: translate(-50%, -50%);
 }
 
 .story-copy {
-  font-size: 13px;
+  font-size: 15px;
+  font-weight: 600;
   line-height: 1.52;
+  color: #451806;
 }
 
 html[lang="kn"] .story-copy {
-  font-size: 11.7px;
+  font-size: 13.1px;
+  font-weight: 600;
   line-height: 1.54;
+  color: #451806;
+}
+
+.story-copy .story-hl {
+  color: #8f1f08 !important;
+  font-weight: 700;
+  background: linear-gradient(180deg, transparent 58%, rgba(235, 178, 72, 0.36) 58%, rgba(235, 178, 72, 0.36) 96%, transparent 96%);
+  border-radius: 2px;
+  padding-inline: 1.5px;
 }
 
 /* Cordial Hosts & Special Welcome Plaque */

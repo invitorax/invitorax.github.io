@@ -33,7 +33,7 @@
       meetHeading: 'ಶುಭ ವಿವಾಹ ಮಹೋತ್ಸವ',
       galleryLine1: 'ಒಲವಿನ ಸುಂದರ',
       galleryLine2: 'ಕ್ಷಣಗಳು',
-      storyCopy: 'ಸಪ್ರೇಮ ವಂದನೆಗಳು, ತರುವಾಯ ಶ್ರೀ ಕುಲದೇವತಾ ಅನುಗ್ರಹದಿಂದ ಹಾಗೂ ಶ್ರೀ ಗುರು-ಹಿರಿಯರ ಕೃಪಾಶೀರ್ವಾದದಿಂದ ದಿನಾಂಕ 11-02-2027 ರಂದು ಮಧ್ಯಾಹ್ನ 12-42 ನಿಮಿಷಕ್ಕೆ ಸಲ್ಲುವ ಅಭಿಜಿತ್ ಲಗ್ನದ ಶುಭ ಮುಹೂರ್ತದಲ್ಲಿ ಮಾಂಗಲ್ಯ ಧಾರಣ ವ, ಅಕ್ಷತಾರೋಪಣವನ್ನು ಅಕ್ಕನ ಬಳಗ ಕಲ್ಯಾಣ ಮಂಟಪದಲ್ಲಿ ಮಾಡುವುದಾಗಿ ಗುರು-ಹಿರಿಯರು ನಿಶ್ಚಯಿಸಿದ್ದಾರೆ. ಸಹಕುಟುಂಬ ಪರಿವಾರದೊಡನೆ ಆಗಮಿಸಿ ವಧು-ವರರನ್ನು ಆಶೀರ್ವದಿಸಬೇಕಾಗಿ ವಿನಂತಿ.',
+      storyCopy: 'ಸಪ್ರೇಮ ವಂದನೆಗಳು, ತರುವಾಯ ಶ್ರೀ ಕುಲದೇವತಾ ಅನುಗ್ರಹದಿಂದ ಹಾಗೂ ಶ್ರೀ ಗುರು-ಹಿರಿಯರ ಕೃಪಾಶೀರ್ವಾದದಿಂದ [[ದಿನಾಂಕ 11-02-2027 ರಂದು ಮಧ್ಯಾಹ್ನ 12-42 ನಿಮಿಷಕ್ಕೆ]] ಸಲ್ಲುವ ಅಭಿಜಿತ್ ಲಗ್ನದ ಶುಭ ಮುಹೂರ್ತದಲ್ಲಿ ಮಾಂಗಲ್ಯ ಧಾರಣ ವ, ಅಕ್ಷತಾರೋಪಣವನ್ನು [[ಅಕ್ಕನ ಬಳಗ ಕಲ್ಯಾಣ ಮಂಟಪದಲ್ಲಿ]] ಮಾಡುವುದಾಗಿ ಗುರು-ಹಿರಿಯರು ನಿಶ್ಚಯಿಸಿದ್ದಾರೆ. ಸಹಕುಟುಂಬ ಪರಿವಾರದೊಡನೆ ಆಗಮಿಸಿ ವಧು-ವರರನ್ನು ಆಶೀರ್ವದಿಸಬೇಕಾಗಿ ವಿನಂತಿ.',
       blessingVerse: 'ಕೈಗೆ ಕಂಕಣ ಶೋಭೆ । ಹಣೆಗೆ ಕುಂಕುಮ ಶೋಭೆ<br>ಕೊರಳಿಗೆ ಮಾಂಗಲ್ಯ ಶೋಭೆ । ಮುಡಿಗೆ ಮಲ್ಲಿಗೆ ಶೋಭೆ ॥<br>ಸತಿ-ಪತಿಗೆ ನಿಮ್ಮ ಆಶೀರ್ವಾದವೇ ಶೋಭೆ ।',
       hostsHeading: 'ತಮ್ಮ ಆಗಮನಾಭಿಲಾಷಿಗಳು,',
       hostsLead: 'ಶ್ರೀಮತಿ ಸುಜಾತಾ ದಿ|| ಶ್ರೀ ಪ್ರಕಾಶ ದೊಡವಾಡ',
@@ -103,13 +103,13 @@
       meetHeading: 'Wedding Invitation',
       galleryLine1: 'A little glimpse of',
       galleryLine2: 'our forever',
-      storyCopy: 'With warm greetings, by the grace of Shri Kuladevata and elders, the sacred wedding of Goutam & Aishwarya (Mangalya Dharana & Akshataropana) is fixed on Thursday, 11-02-2027 at 12:42 PM in Abhijit Lagna Muhurta at Akkana Balaga Kalyana Mantapa, Dharwad. Please grace us with your family and blessings.',
+      storyCopy: 'With warm greetings, by the grace of Shri Kuladevata and elders, the sacred wedding of [[Goutam & Aishwarya]] (Mangalya Dharana & Akshataropana) is fixed on [[Thursday, 11-02-2027 at 12:42 PM]] in Abhijit Lagna Muhurta at [[Akkana Balaga Kalyana Mantapa, Dharwad.]] Please grace us with your family and blessings.',
       blessingVerse: 'Kankana graces the wrist, kumkuma graces the brow,<br>Mangalya graces the neck, jasmine adorns the hair —<br>Your blessings remain the noblest ornament for the couple.',
       hostsHeading: 'Awaiting Your Presence,',
       hostsLead: 'Smt. Sujata W/o Late Shri Prakash Dodawad',
       hostsList: [
         'Shri Vishal Prakash Dodawad',
-        'Smt. Priyanka Vishal Dodawad',
+        'Smt. Priyanka V. Dodawad',
         'Shri Manjunath Shivarudrappa Dodawad',
         'Smt. Sumitra M. Dodawad',
         'Shri Kariswami Shivarudrappa Dodawad',
@@ -230,8 +230,17 @@
     const storyEl = document.querySelector('.story-copy');
     if (storyEl) {
       storyEl.innerHTML = t.storyCopy
-        .split(/\s+/)
-        .map(w => `<span>${w}</span>`)
+        .split(/(\[\[[^\]]+\]\])/)
+        .filter(Boolean)
+        .flatMap(segment => {
+          const isHl = segment.startsWith('[[') && segment.endsWith(']]');
+          const raw = isHl ? segment.slice(2, -2) : segment;
+          return raw
+            .trim()
+            .split(/\s+/)
+            .filter(Boolean)
+            .map(w => `<span${isHl ? ' class="story-hl"' : ''}>${w}</span>`);
+        })
         .join(' ');
       if (typeof window.__refreshStoryWords === 'function') {
         window.__refreshStoryWords();

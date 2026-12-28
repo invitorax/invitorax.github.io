@@ -226,11 +226,14 @@ function render() {
     wheel.style.transform='rotate('+((reducedMotion.matches?0:galleryProgress*180))+'deg)';
   }
   if(story && words.length){
-    const storyProgress=within((y+viewHeight*.93-storyTop)/(viewHeight*.38+story.offsetHeight*scale));
+    const storyProgress=within((y+viewHeight*.92-storyTop)/(viewHeight*.22+story.offsetHeight*scale*.75));
     const next=Math.floor(storyProgress*words.length);
     if(next!==wordCount) {
       const lo=wordCount<0?0:Math.min(wordCount,next),hi=wordCount<0?words.length:Math.max(wordCount,next);
-      for(let i=lo;i<hi;i++) words[i].style.color=i<next?'#5f250f':'#8b5035';
+      for(let i=lo;i<hi;i++){
+        const isHl=words[i].classList.contains('story-hl');
+        words[i].style.color=i<next?(isHl?'#8f1f08':'#451806'):(isHl?'#9e2d10':'#5d240c');
+      }
       wordCount=next;
     }
   }

@@ -210,10 +210,24 @@
     setText('.heavenly-heading .type-with-the-heavenly-blessings-from', t.heavenlyHeading);
     setText('.grandparents-line', t.grandparentsLine);
     setText('.groom-parents-line', t.groomParentsLine);
-    setText('.groom-name .type-akash-detail', t.groomFullName);
+    const groomDetailEl = document.querySelector('.groom-name .type-akash-detail');
+    if (groomDetailEl) {
+      if (safeLang === 'kn') {
+        groomDetailEl.innerHTML = '<span class="kn-prefix">ಚಿ|| </span><span class="kn-couple-main">ಗೌತಮ</span><span class="kn-deg"> MCA</span>';
+      } else {
+        groomDetailEl.textContent = t.groomFullName;
+      }
+    }
     setText('.groom-parents-name .type-g-s-o-shri-rajmani-pathak-smt-ambika', t.groomSubtitle);
     setText('.joining-word .type-with mark', t.joiningWord);
-    setText('.bride-name .type-akash-detail', t.brideFullName);
+    const brideDetailEl = document.querySelector('.bride-name .type-akash-detail');
+    if (brideDetailEl) {
+      if (safeLang === 'kn') {
+        brideDetailEl.innerHTML = '<span class="kn-prefix">ಚಿ|| ಕು|| ಸೌ|| ಕಾಂ|| </span><span class="kn-couple-main">ಐಶ್ವರ್ಯ</span><span class="kn-deg"> MA, B.Ed.</span>';
+      } else {
+        brideDetailEl.textContent = t.brideFullName;
+      }
+    }
     setText('.bride-degree-line', t.brideDegreeLine);
     setText('.bride-parents-line', t.brideParentsLine);
 

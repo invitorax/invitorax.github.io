@@ -1,7 +1,7 @@
 const tour=$('tour'), cards=[...document.querySelectorAll('article')]
 const one=s=>document.querySelector(s)
 const sequence=[
- [one('header'),3600],[one('#family'),5400],[ring,6600],
+ [one('header'),5200],[one('#family'),5400],[ring,6600],
  [one('#ring + div'),1200],...cards.map(c=>[c,4100]),
  [gallery,8100],[one('.lake'),5100,$('venue')],
  [one('#venue + div'),7900,form],[one('footer'),4500]

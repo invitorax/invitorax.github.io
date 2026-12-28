@@ -77,7 +77,7 @@ function moveSwing(time){
  requestAnimationFrame(moveSwing)
  if(!seen||calm)return
  if(startX===null){
-  const drive=release===null?1.45*Math.sin(time*.0024):0
+  const drive=release===null?2.45*Math.sin(time*.0026):0
   speed+=(drive-29*Math.sin(theta)-1.3*speed)*dt
   theta+=speed*dt
  }

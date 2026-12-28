@@ -39,7 +39,7 @@
       hostsLead: 'ಶ್ರೀಮತಿ ಸುಜಾತಾ ದಿ|| ಶ್ರೀ ಪ್ರಕಾಶ ದೊಡವಾಡ',
       hostsList: [
         'ಶ್ರೀ ವಿಶಾಲ ಪ್ರಕಾಶ ದೊಡವಾಡ',
-        'ಶ್ರೀಮತಿ ಪ್ರಿಯಾಂಕಾ ವಿಶಾಲ ದೊಡವಾಡ',
+        'ಶ್ರೀಮತಿ ಪ್ರಿಯಾಂಕಾ ವಿ. ದೊಡವಾಡ',
         'ಶ್ರೀ ಮಂಜುನಾಥ ಶಿವರುದ್ರಪ್ಪ ದೊಡವಾಡ',
         'ಶ್ರೀಮತಿ ಸುಮಿತ್ರಾ ಮ. ದೊಡವಾಡ',
         'ಶ್ರೀ ಕರಿಸ್ವಾಮಿ ಶಿವರುದ್ರಪ್ಪ ದೊಡವಾಡ',
@@ -116,7 +116,7 @@
         'Smt. Suvarna K. Dodawad'
       ],
       wishesHeading: 'With Warmest Wishes From',
-      hostsClans: 'Dodawad, Dodamani, Kittur, Ullikashi, Telagavi, Belagali, Sanake, Betageri & Kamble families, and all elders & dear friends of Ramdurg & Dharwad.',
+      hostsClans: 'Dodawad, Dodamani, Kittur, Ullikashi, Telagavi, Belagali, Sanake, Betageri & Kamble families, and all elders & dear friends of Dharwad & Ramdurg.',
       welcomeHeading: 'Special Welcome',
       welcomeLine1: 'Suryaprakash, Bhuvanesh, Sanjana, Sagara, Ganesha,',
       welcomeLine2: 'Karthik, Hashveetha, Manoj, Ranjana,<br>Chaitra, Vaibhav, Swara',

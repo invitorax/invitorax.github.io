@@ -52,6 +52,9 @@
     window.scrollTo({top: 0, behavior: 'instant'});
     invitation.focus({preventScroll: true});
     document.dispatchEvent(new Event('templegateopen'));
+    for (const img of invitation.querySelectorAll('.scroll-photos img[loading="lazy"]')) {
+      img.loading = 'eager';
+    }
   }
 
   trigger.addEventListener('click', async () => {

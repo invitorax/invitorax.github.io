@@ -68,7 +68,7 @@ function tick(){
 tick(); setInterval(tick,1000)
 const ride=ring.querySelector('.ride'),seat=ride.querySelector('img'),links=ride.querySelectorAll('i')
 let startX=null,theta=0,speed=0,release=null,previous=0,seen=false
-const calm=matchMedia('(prefers-reduced-motion: reduce)').matches
+const calm=false
 new IntersectionObserver(([e])=>{seen=e.isIntersecting}).observe(ring)
 function moveSwing(time){
  const dt=Math.min(.04,(time-previous)/1000)

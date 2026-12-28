@@ -57,7 +57,6 @@ form{font:3.65cqw Arial;padding:4cqw 10cqw 0;position:relative;text-align:left}i
 footer{position:relative;overflow:hidden;padding-top:33cqw;margin-top:3cqw}footer .canopy{width:100%;top:0}footer .canopy:before,footer .canopy:after{top:0;width:36%}footer img{mask-image:linear-gradient(transparent,black 21%);margin-top:-1cqw}
 .petals{position:absolute;inset:0;pointer-events:none;overflow:hidden}.petals i{position:absolute;top:-7%;width:1.6cqw;height:2.25cqw;background:linear-gradient(120deg,#ffdbc8,#ca4851);border-radius:100% 5% 80% 20%;animation:fall 9s linear infinite;opacity:.72}
 @keyframes fall{0%{translate:0 0;rotate:0deg}35%{translate:6cqw 65cqw;transform:rotateY(160deg)}70%{translate:-5cqw 135cqw;transform:rotateY(20deg)}100%{translate:5cqw 240cqw;rotate:620deg;transform:rotateY(160deg)}}
-@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}.shown .ride{opacity:0}}
 article,#family{isolation:isolate}.frame{z-index:-1}article h2,article em,article b,article span,article strong{position:relative;z-index:1}.bench img{transform:translateY(68%)}
 #camera{transform-origin:50% 71%;transform:translateY(calc(-14svh - 60cqw)) scale(3.15)}
 .enter #camera{transform:translateY(0) scale(1)}

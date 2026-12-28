@@ -28,7 +28,6 @@ footer .horizon{inset:auto 0 43cqw;height:23cqw}
 .horizon i:nth-child(3){top:27%;scale:.53;animation-delay:1.65s!important}
 .horizon i:after,.horizon i:before{content:"";position:absolute;right:50%;width:50%;height:100%;border-top:.42cqw solid #71401f;border-radius:100% 50%;transform-origin:100% 30%}
 .horizon i:after{scale:-1 1}
-@media(prefers-reduced-motion:no-preference){
 .scene.live>.beat{animation:unfold 1.15s var(--beat) cubic-bezier(.18,.65,.3,1) backwards}
 .scene.live>:is(h2,h3).beat,h2.scene.live,.shown .date h3{animation:ink 1.65s var(--beat,.25s) ease-in-out backwards}
 .shown .date h3{--beat:1.35s}
@@ -57,11 +56,8 @@ footer .horizon{inset:auto 0 43cqw;height:23cqw}
 @keyframes land{0%{translate:75cqw -82cqw;rotate:-35deg}14%{opacity:1}29%{translate:59cqw -64cqw;rotate:20deg}48%{translate:30cqw -72cqw;rotate:-45deg}76%{translate:-2cqw -29cqw;rotate:-15deg}100%{translate:0;rotate:25deg;opacity:1}}
 @keyframes flap{from{rotate:-14deg}to{rotate:42deg}}
 @keyframes soar{33%{translate:41cqw -3cqw}68%{translate:79cqw 1cqw}to{translate:120cqw -4cqw}}
-}
-@media(prefers-reduced-motion:no-preference){
 .scene:not(.live):not(:focus-within)>.beat,.scene:not(.live)>.frame svg>g>g,h2.scene:not(.live){opacity:0}
 .scene:not(.live)>.frame svg>g>use{stroke-opacity:0}
-}
 @media(min-aspect-ratio:3/4) and (min-width:650px){
 #tour,#music{right:calc(50% - 65cqw)}
 }

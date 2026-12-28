@@ -46,7 +46,7 @@
         'ಶ್ರೀಮತಿ ಸುವರ್ಣಾ ಕ. ದೊಡವಾಡ'
       ],
       wishesHeading: 'ತಮ್ಮ ಸುಖಾಗಮನ ಬಯಸುವವರು',
-      hostsClans: 'ದೊಡವಾಡ, ದೊಡಮನಿ, ಕಿತ್ತೂರ, ಉಳ್ಳಿಕಾಶಿ, ತೆಲಗಾವಿ, ಬೆಳಗಲಿ, ಸಣಕೆ, ಬೆಟಗೇರಿ, ಕಾಂಬಳೆ ಬಂಧುಗಳು ಮತ್ತು ಧಾರವಾಡ ಸಮಸ್ತ ಗುರು-ಹಿರಿಯರು ಹಾಗೂ ಆಪ್ತ-ಮಿತ್ರರು',
+      hostsClans: 'ದೊಡವಾಡ, ದೊಡಮನಿ, ಕಿತ್ತೂರ, ಉಳ್ಳಿಕಾಶಿ, ತೆಲಗಾವಿ, ಬೆಳಗಲಿ, ಸಣಕೆ, ಬೆಟಗೇರಿ ಹಾಗೂ ಕಾಂಬಳೆ ಬಂಧುಗಳು, ರಾಮದುರ್ಗ ಮತ್ತು ಧಾರವಾಡದ ಸಮಸ್ತ ಗುರು-ಹಿರಿಯರು ಹಾಗೂ ಆತ್ಮೀಯ ಮಿತ್ರರು.',
       welcomeHeading: 'ವಿಶೇಷ ಸ್ವಾಗತ',
       welcomeLine1: 'ಸೂರ್ಯಪ್ರಕಾಶ, ಭುವನೇಶ, ಸಂಜನಾ, ಸಾಗರ, ಗಣೇಶ,',
       welcomeLine2: 'ಕಾರ್ತಿಕ್, ಹಷ್ವೀತ, ಮನೋಜ, ರಂಜನಾ,<br>ಚೈತ್ರಾ, ವೈಭವ, ಸ್ವರಾ',
@@ -116,7 +116,7 @@
         'Smt. Suvarna K. Dodawad'
       ],
       wishesHeading: 'With Warmest Wishes From',
-      hostsClans: 'Dodawad, Dodamani, Kittur, Ullikashi, Telagavi, Belagali, Sanake, Betageri & Kamble families, and all elders & friends of Dharwad',
+      hostsClans: 'Dodawad, Dodamani, Kittur, Ullikashi, Telagavi, Belagali, Sanake, Betageri & Kamble families, and all elders & dear friends of Ramdurg & Dharwad.',
       welcomeHeading: 'Special Welcome',
       welcomeLine1: 'Suryaprakash, Bhuvanesh, Sanjana, Sagara, Ganesha,',
       welcomeLine2: 'Karthik, Hashveetha, Manoj, Ranjana,<br>Chaitra, Vaibhav, Swara',

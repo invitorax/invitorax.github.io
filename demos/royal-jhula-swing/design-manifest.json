@@ -1,0 +1,36 @@
+{
+  "designId": "royal-jhula-swing",
+  "name": "Royal Jhula Swing",
+  "templateType": "royal-jhula-3d",
+  "features": [
+    "music-player",
+    "countdown",
+    "maps-links",
+    "rsvp",
+    "self-contained-html",
+    "3d-jhula-webgl",
+    "swing-countdown",
+    "guided-tour",
+    "interactive-animations",
+    "carousel"
+  ],
+  "eventsCount": 4,
+  "gallerySlotsCount": 3,
+  "requiredFields": [
+    "groom",
+    "bride",
+    "date",
+    "venue"
+  ],
+  "optionalFields": [
+    "groomParents",
+    "brideParents",
+    "groomCity",
+    "brideCity",
+    "events",
+    "photos",
+    "music",
+    "rsvpPhone",
+    "mapsLink"
+  ]
+}

@@ -1,0 +1,67 @@
+#tour{position:fixed;z-index:8;right:calc(50% - 46cqw);bottom:18cqw;background:#595a36;color:#fff6df;border-radius:50%;width:12cqw;height:12cqw;box-shadow:0 2px 8px #49210f25}
+#tour:before{content:"";display:block;margin:auto;width:0;height:0;border:2cqw solid transparent;border-left:3.4cqw solid currentColor;translate:1.4cqw}
+#tour.playing:before{width:1.2cqw;height:4cqw;border:0;border-inline:1cqw solid;translate:none}
+#tour.ended:before{content:"↻";border:none;width:auto;height:auto;translate:none;font:6cqw Arial}
+#timer{gap:3.4cqw;font-variant-numeric:tabular-nums}
+#timer>span{min-width:8cqw}
+#timer span span{display:block;animation:digit .55s ease-out}
+@keyframes digit{from{transform:perspective(10em) rotateX(-65deg);opacity:.25}}
+#venue{display:flow-root}
+#venue .action{margin-bottom:6cqw}
+form .choices button,.action{transition:background .5s,color .5s,scale .35s,box-shadow .4s}
+.choices button:active,.action:active{scale:.94}
+form :is(input,textarea,select):focus{outline:1px solid #bf8948;box-shadow:0 0 0 4px #c7893525}
+.effects,.horizon{pointer-events:none;position:absolute;overflow:hidden}
+.effects{inset:9% 9% 52%;mask-image:linear-gradient(transparent,black 20%,black 80%,transparent)}
+.effects>i{position:absolute;width:1.35cqw;height:2cqw;background:linear-gradient(45deg,#db810c,#fff074);border-radius:80% 0 80% 20%;scale:var(--size);opacity:0}
+.roses>i{background:linear-gradient(45deg,#cd3654,#ffccb4)}
+.evening>i{height:1.4cqw;border-radius:100%;background:#fffadf;box-shadow:0 0 1cqw .6cqw #ffd898}
+.garden{inset:0;mask-image:none}
+.butterfly{position:absolute;left:13%;top:88%;width:8cqw;height:6cqw;perspective:14cqw;opacity:0}
+.butterfly i{position:absolute;left:0;width:50%;height:73%;border-radius:15% 95% 0 95%;background:radial-gradient(at bottom right,#673320,#f39735 56%,#ffe193 70%,#69362c 76%);transform-origin:right bottom}
+.butterfly i:before{content:"";position:absolute;inset:70% 0 -40% 24%;border-radius:80% 10%;background:radial-gradient(at top right,#ffcb59,#de6531 60%,#622b23 66%)}
+.butterfly i+i{scale:-1 1}
+.horizon{inset:25% 0 45%}
+footer .horizon{inset:auto 0 43cqw;height:23cqw}
+.horizon i{position:absolute;left:-12%;top:40%;width:5cqw;height:1.8cqw}
+.horizon i:nth-child(2){top:59%;scale:.72;animation-delay:.95s!important}
+.horizon i:nth-child(3){top:27%;scale:.53;animation-delay:1.65s!important}
+.horizon i:after,.horizon i:before{content:"";position:absolute;right:50%;width:50%;height:100%;border-top:.42cqw solid #71401f;border-radius:100% 50%;transform-origin:100% 30%}
+.horizon i:after{scale:-1 1}
+@media(prefers-reduced-motion:no-preference){
+.scene.live>.beat{animation:unfold 1.15s var(--beat) cubic-bezier(.18,.65,.3,1) backwards}
+.scene.live>:is(h2,h3).beat,h2.scene.live,.shown .date h3{animation:ink 1.65s var(--beat,.25s) ease-in-out backwards}
+.shown .date h3{--beat:1.35s}
+.live>.frame svg>g>use{stroke-dasharray:2300;animation:trace 2.45s ease-out backwards}
+.live>.frame svg>g>g{animation:unfold 1.5s .48s backwards}
+.live .flowers,.live .edge{animation:rustle 4.3s ease-in-out infinite alternate}
+.live .right,.live .flowers:last-of-type{animation-delay:-2s}
+.live .hoop{animation:garland 2s ease-out,halo 6s ease-in-out alternate infinite}
+.live>.effects>i{animation:scatter var(--speed) var(--delay) linear infinite}
+.live>.evening>i{animation:light 2.4s var(--delay) ease-in-out infinite}
+.live .butterfly{animation:land 7s ease-in-out forwards}
+.live .butterfly i{animation:wing .32s ease-in-out 16 alternate,wing 1.8s 5.12s ease-in-out infinite alternate}
+.live .horizon i{animation:soar 14s linear infinite}
+.live .horizon i:before,.live .horizon i:after{animation:flap .48s ease-in-out infinite alternate}
+#gallery.live img.beat{animation:portrait 1.5s var(--beat) ease-out backwards}
+#attending:not([hidden])>*{animation:unfold .6s ease-out}
+@keyframes unfold{from{opacity:0;translate:0 4cqw}}
+@keyframes ink{from{clip-path:inset(-30% 100% -30% 0);opacity:.25}to{clip-path:inset(-30% -10%)}}
+@keyframes trace{from{stroke-dashoffset:2300}}
+@keyframes rustle{from{rotate:-1.8deg}to{rotate:1.8deg;translate:0 .65cqw}}
+@keyframes garland{from{opacity:0;transform:rotate(-16deg)}}
+@keyframes portrait{from{opacity:0;clip-path:inset(0 0 100%)}to{clip-path:inset(0)}}
+@keyframes scatter{0%{opacity:0}25%{opacity:.97;translate:3cqw 14cqw}64%{translate:-3cqw 36cqw;transform:rotateY(200deg)}100%{opacity:.3;translate:2cqw 62cqw;rotate:460deg}}
+@keyframes light{50%{opacity:.95;transform:scale(1.2)}}
+@keyframes wing{from{transform:rotateY(-12deg)}to{transform:rotateY(-78deg)}}
+@keyframes land{0%{translate:75cqw -82cqw;rotate:-35deg}14%{opacity:1}29%{translate:59cqw -64cqw;rotate:20deg}48%{translate:30cqw -72cqw;rotate:-45deg}76%{translate:-2cqw -29cqw;rotate:-15deg}100%{translate:0;rotate:25deg;opacity:1}}
+@keyframes flap{from{rotate:-14deg}to{rotate:42deg}}
+@keyframes soar{33%{translate:41cqw -3cqw}68%{translate:79cqw 1cqw}to{translate:120cqw -4cqw}}
+}
+@media(prefers-reduced-motion:no-preference){
+.scene:not(.live):not(:focus-within)>.beat,.scene:not(.live)>.frame svg>g>g,h2.scene:not(.live){opacity:0}
+.scene:not(.live)>.frame svg>g>use{stroke-opacity:0}
+}
+@media(min-aspect-ratio:3/4) and (min-width:650px){
+#tour,#music{right:calc(50% - 65cqw)}
+}

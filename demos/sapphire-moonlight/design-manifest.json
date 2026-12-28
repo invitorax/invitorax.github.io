@@ -1,0 +1,35 @@
+{
+  "designId": "sapphire-moonlight",
+  "name": "Sapphire Moonlight",
+  "templateType": "sapphire-settings-json",
+  "features": [
+    "countdown",
+    "maps-links",
+    "rsvp",
+    "self-contained-html",
+    "sapphire-settings-json",
+    "seal-gate",
+    "web-audio-synth",
+    "scratch-card",
+    "calendar-ics",
+    "carousel",
+    "in-browser-demo-editor"
+  ],
+  "eventsCount": 4,
+  "gallerySlotsCount": 5,
+  "requiredFields": [
+    "groom",
+    "bride",
+    "date",
+    "venue"
+  ],
+  "optionalFields": [
+    "groomParents",
+    "brideParents",
+    "events",
+    "photos",
+    "music",
+    "note",
+    "mapsLink"
+  ]
+}

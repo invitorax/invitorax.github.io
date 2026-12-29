@@ -1,0 +1,100 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <title>Rohan &amp; Ananya · Jaisalmer</title>
+  <link rel="stylesheet" href="css/styles.css">
+
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Ccircle%20cx%3D%2232%22%20cy%3D%2232%22%20r%3D%2230%22%20fill%3D%22%23780633%22%20stroke%3D%22%23e3a060%22%20stroke-width%3D%223%22%2F%3E%3Ctext%20x%3D%2232%22%20y%3D%2242%22%20text-anchor%3D%22middle%22%20font-size%3D%2230%22%20fill%3D%22%23ffead5%22%3E%E2%9C%A6%3C%2Ftext%3E%3C%2Fsvg%3E">
+  <meta name="theme-color" content="#341b34">
+  <meta name="description" content="Rohan &amp; Ananya invite you to celebrate their wedding celebrations in Jaisalmer.">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Invitorax">
+  <meta property="og:url" content="https://invitorax.github.io/demos/jaisalmer-invitation/">
+  <meta property="og:title" content="Rohan &amp; Ananya · Jaisalmer">
+  <meta property="og:description" content="Together with their families, Rohan &amp; Ananya invite you to celebrate their wedding celebrations in Jaisalmer.">
+  <meta property="og:image" content="https://invitorax.github.io/demos/jaisalmer-invitation/assets/images/facade.webp">
+  <meta name="twitter:card" content="summary_large_image"></head>
+<body>
+  <div class="scenery" id="sky1"></div>
+  <div class="scenery" id="sky2"></div>
+
+  <main aria-label="Rohan &amp; Ananya · Jaisalmer">
+    <div id="story"></div>
+    <div id="flakes" aria-hidden="true"></div>
+
+    <section id="answer" class="dark">
+      <div class="art"></div>
+      <div class="wash"></div>
+      <form>
+        <h2>RSVP</h2>
+        <div id="ornament" aria-hidden="true"></div>
+        <label for="guest">Your name</label>
+        <input aria-describedby="nameError" id="guest" autocomplete="name" placeholder="Full name" maxlength="80" required="" pattern=".*\S.*">
+        <span role="alert" id="nameError" hidden=""></span>
+
+        <label id="qtyLabel">How many of you are coming?</label>
+        <div id="qty">
+          <button type="button" aria-label="Remove guest">−</button>
+          <output>2</output>
+          <button type="button" aria-label="Add guest">+</button>
+        </div>
+
+        <label for="wish">A wish for the couple</label>
+        <textarea rows="2" id="wish" placeholder="Write a few words…" maxlength="350"></textarea>
+
+        <button id="yes">We will be there</button>
+        <button id="no">We can’t make it</button>
+
+        <footer>
+          <em>Your presence is the blessing we wish for most.</em>
+          <h2>With love</h2>
+          <h1>Rohan &amp; Ananya</h1>
+          <div id="sign"></div>
+        </footer>
+      </form>
+
+      <div id="receipt" hidden="">
+        <h2>Your reply</h2>
+        <p></p>
+        <button id="share">Share on WhatsApp</button>
+        <button id="edit">Edit reply</button>
+        <small>Choose the couple’s chat and send your reply there.</small>
+      </div>
+    </section>
+
+    <button id="hint">Begin the ride</button>
+
+    <div id="tools">
+      <button id="play" aria-label="Play"></button>
+      <button id="sound" aria-label="Play music">
+        <svg viewBox="0 0 24 24">
+          <path d="M9 17V5l11-2v12M9 9l11-2"></path>
+          <ellipse cx="6" cy="18" rx="3" ry="2.5"></ellipse>
+          <ellipse cx="17" cy="16" rx="3" ry="2.5"></ellipse>
+          <path id="mute" d="M3 3l18 18"></path>
+        </svg>
+      </button>
+      <button id="menu" aria-label="Invitation menu">
+        <svg viewBox="0 0 24 24">
+          <path d="M3 6h18M3 12h15M3 18h10"></path>
+        </svg>
+      </button>
+    </div>
+
+    <nav hidden="">
+      <button id="close" aria-label="Close menu">×</button>
+      <h2>Our wedding</h2>
+    </nav>
+
+    <audio loop="" preload="none"></audio>
+  </main>
+
+  <div id="rail" aria-hidden="true"></div>
+
+  <script src="js/config.js"></script>
+  <script src="js/camel-ride.js"></script>
+  <script src="js/transitions.js"></script>
+  <script src="js/main.js"></script>
+
+
+</body></html>

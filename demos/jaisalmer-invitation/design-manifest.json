@@ -1,0 +1,31 @@
+{
+  "designId": "jaisalmer-invitation",
+  "name": "Jaisalmer Invitation",
+  "templateType": "jaisalmer-config",
+  "features": [
+    "music-player",
+    "rsvp",
+    "config-driven",
+    "webgl-camel-ride",
+    "3d-courtyard-gallery",
+    "rsvp-whatsapp",
+    "chapter-nav"
+  ],
+  "eventsCount": 19,
+  "gallerySlotsCount": 5,
+  "requiredFields": [
+    "groom",
+    "bride",
+    "date",
+    "venue"
+  ],
+  "optionalFields": [
+    "groomParents",
+    "brideParents",
+    "events",
+    "photos",
+    "music",
+    "note",
+    "mapsLink"
+  ]
+}

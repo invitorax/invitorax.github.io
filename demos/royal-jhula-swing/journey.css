@@ -2,8 +2,7 @@
 #tour:before{content:"";display:block;margin:auto;width:0;height:0;border:2cqw solid transparent;border-left:3.4cqw solid currentColor;translate:1.4cqw}
 #tour.playing:before{width:1.2cqw;height:4cqw;border:0;border-inline:1cqw solid;translate:none}
 #tour.ended:before{content:"↻";border:none;width:auto;height:auto;translate:none;font:6cqw Arial}
-#timer{gap:3.4cqw;font-variant-numeric:tabular-nums}
-#timer>span{min-width:8cqw}
+#timer{font-variant-numeric:lining-nums tabular-nums}
 #timer span span{display:block;animation:digit .55s ease-out}
 @keyframes digit{from{transform:perspective(10em) rotateX(-65deg);opacity:.25}}
 #venue{display:flow-root}

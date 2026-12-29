@@ -1,0 +1,32 @@
+{
+  "designId": "rose-pavilion",
+  "name": "Rose Pavilion Studio",
+  "templateType": "rose-pavilion-config",
+  "features": [
+    "music-player",
+    "config-driven",
+    "gsap-storybook",
+    "3d-calendar-heart",
+    "attire-guide",
+    "photo-stack",
+    "rsvp-envelope"
+  ],
+  "eventsCount": 4,
+  "gallerySlotsCount": 3,
+  "requiredFields": [
+    "groom",
+    "bride",
+    "date",
+    "venue"
+  ],
+  "optionalFields": [
+    "groomParents",
+    "brideParents",
+    "city",
+    "events",
+    "photos",
+    "music",
+    "note",
+    "whatsapp"
+  ]
+}

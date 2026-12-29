@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="340" height="340">
+  <!-- Fine cross threads with small irregular darker and lighter slubs. -->
+  <filter id="weave" x="0" y="0" width="100%" height="100%" color-interpolation-filters="sRGB">
+    <feTurbulence type="fractalNoise" baseFrequency=".026 .49" numOctaves="3" stitchTiles="stitch" result="warp"/>
+    <feTurbulence type="fractalNoise" baseFrequency=".018 .047" numOctaves="3" seed="8" stitchTiles="stitch" result="slub"/>
+    <feComposite in="warp" in2="slub" operator="arithmetic" k2=".62" k3=".38"/>
+    <feColorMatrix values="1.4 0 0 0 -.2   1.4 0 0 0 -.2  1.4 0 0 0 -.2  0 0 0 0 1"/>
+  </filter>
+  <rect width="100%" height="100%" filter="url(#weave)" opacity=".41"/>
+</svg>

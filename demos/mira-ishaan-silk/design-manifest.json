@@ -1,0 +1,33 @@
+{
+  "designId": "mira-ishaan-silk",
+  "name": "Mira & Ishaan Silk Bow",
+  "templateType": "mira-ishaan-silk",
+  "features": [
+    "music-player",
+    "config-driven",
+    "canvas-silk-bow",
+    "3d-book-flip",
+    "folding-event-fans",
+    "veiled-moments",
+    "calendar-ics"
+  ],
+  "eventsCount": 4,
+  "gallerySlotsCount": 3,
+  "requiredFields": [
+    "groom",
+    "bride",
+    "date",
+    "venue"
+  ],
+  "optionalFields": [
+    "groomParents",
+    "brideParents",
+    "city",
+    "address",
+    "events",
+    "photos",
+    "music",
+    "note",
+    "mapsLink"
+  ]
+}

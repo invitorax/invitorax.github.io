@@ -33,7 +33,22 @@ h1,h2,h3{font:400 12.5cqw/1.15 vibes;color:#802f28;margin:2cqw auto}h1{font-size
 .urn,.spray{position:absolute;left:1%;width:26%;bottom:2.4%;filter:drop-shadow(0 1cqw 1cqw #92512330)}.spray{top:10.5%;left:3.4%;width:22.5%;animation:breeze 4s infinite alternate;transform-origin:top center}.right{left:auto;right:1%;transform:scaleX(-1)}.spray.right{right:3.4%;top:10.5%;width:22.5%}
 .bell{position:absolute;left:46%;width:8%;top:4%;transform-origin:top;animation:bell 2.6s ease-in-out infinite alternate}@keyframes bell{from{rotate:-12deg}to{rotate:12deg}}
 #ring{position:relative;aspect-ratio:1;width:97%;margin:3cqw auto 10cqw;touch-action:pan-y;color:#823329;user-select:none}
-.hoop{position:absolute;inset:0;filter:drop-shadow(0 .45cqw 1cqw #6d3c1218);animation:halo 6s ease-in-out alternate infinite}@keyframes halo{to{rotate:3deg}}
+.hoop{position:absolute;inset:0;filter:drop-shadow(0 .45cqw 1cqw #6d3c1218);animation:halo 7s ease-in-out alternate infinite}@keyframes halo{to{rotate:1.8deg}}
+.hoop svg.hoop-svg,.hoop img.floral-layer,.ring-blooms{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.hoop svg.hoop-svg{overflow:visible}
+.hoop .flower-tr{transform-origin:81% 20%;animation:bloomTR 5.2s ease-in-out infinite alternate}
+.hoop .flower-bl{transform-origin:21% 75%;animation:bloomBL 6.1s ease-in-out infinite alternate}
+.hoop .tassel-pendulum{transform-origin:890px 686px;animation:tasselSway 4.8s ease-in-out infinite alternate}
+.hoop .pearl-swag{transform-origin:590px 760px;animation:pearlBreathe 5.8s ease-in-out infinite alternate}
+.hoop .ring-gleam{stroke-dasharray:210 2530;animation:ringGlint 7.5s linear infinite}
+.ring-blooms{inset:-4%;overflow:hidden;z-index:2}
+.ring-blooms .rb{position:absolute;left:var(--x);top:var(--y);width:var(--w);height:var(--w);opacity:0;animation:ringFloat var(--dur,8s) var(--del,0s) ease-in-out infinite}
+@keyframes bloomTR{from{transform:rotate(-1.4deg) scale(1)}to{transform:rotate(1.4deg) scale(1.022)}}
+@keyframes bloomBL{from{transform:rotate(1.3deg) scale(1.02)}to{transform:rotate(-1.3deg) scale(1)}}
+@keyframes tasselSway{from{transform:rotate(-2.4deg)}to{transform:rotate(2.4deg)}}
+@keyframes pearlBreathe{from{transform:translateY(0)}to{transform:translateY(2.5px)}}
+@keyframes ringGlint{to{stroke-dashoffset:-2740}}
+@keyframes ringFloat{0%{opacity:0;transform:translate(0,0) rotate(0deg) scale(.65)}18%{opacity:.92}55%{opacity:.82;transform:translate(var(--dx,12cqw),var(--dy,18cqw)) rotate(var(--rot,160deg)) scale(1.05)}100%{opacity:0;transform:translate(var(--dx2,22cqw),var(--dy2,36cqw)) rotate(var(--rot2,320deg)) scale(.8)}}
 .ride{position:absolute;top:15%;width:48%;left:26%;height:44%;transform-origin:top;animation:bell 3s ease-in-out alternate infinite;animation-name:rock}
 @keyframes rock{from{rotate:-4deg}to{rotate:4deg}}
 .ride img{position:absolute;bottom:-6%;width:80%;left:10%}.ride i{width:.85cqw;top:0;left:12%;height:81%}.ride i+i{right:12%}

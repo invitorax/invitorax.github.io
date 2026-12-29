@@ -35,7 +35,10 @@ footer .horizon{inset:auto 0 43cqw;height:23cqw}
 .live>.frame svg>g>g{animation:unfold 1.5s .48s backwards}
 .live .flowers,.live .edge{animation:rustle 4.3s ease-in-out infinite alternate}
 .live .right,.live .flowers:last-of-type{animation-delay:-2s}
-.live .hoop{animation:garland 2s ease-out,halo 6s ease-in-out alternate infinite}
+.live .hoop{animation:garland 2s ease-out,halo 7s ease-in-out alternate infinite}
+.live .flower-tr{animation:garland 1.6s ease-out,bloomTR 5.2s ease-in-out infinite alternate}
+.live .flower-bl{animation:garland 1.8s .15s ease-out backwards,bloomBL 6.1s ease-in-out infinite alternate}
+.live .ring-blooms .rb{animation:ringFloat var(--dur,8s) var(--del,0s) ease-in-out infinite}
 .live>.effects>i{animation:scatter var(--speed) var(--delay) linear infinite}
 .live>.evening>i{animation:light 2.4s var(--delay) ease-in-out infinite}
 .live .butterfly{animation:land 7s ease-in-out forwards}

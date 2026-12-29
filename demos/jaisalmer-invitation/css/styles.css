@@ -81,10 +81,12 @@ main {
   position: fixed;
   inset: 0;
   top: 0;
-  bottom: auto;
+  bottom: 0;
   margin: 0 auto;
-  width: min(100vw, 50svh);
-  height: 100svh;
+  width: min(100vw, 50vh);
+  width: min(100vw, 50dvh);
+  height: 100%;
+  min-height: 100dvh;
   isolation: isolate;
   overflow: hidden;
   container-type: size;
@@ -97,7 +99,16 @@ main {
 
 @media (max-aspect-ratio: 58/100) {
   main {
-    width: 100vw;
+    width: 100%;
+  }
+  .scenery {
+    display: none;
+  }
+}
+
+@media (max-width: 540px) and (pointer: coarse) {
+  main {
+    width: 100%;
   }
   .scenery {
     display: none;
@@ -1693,7 +1704,7 @@ footer h1 {
 #tools {
   position: absolute;
   right: 1.15%;
-  bottom: 2.5%;
+  bottom: max(2.5%, env(safe-area-inset-bottom, 0px));
   height: 5.75cqh;
   display: flex;
   align-items: center;

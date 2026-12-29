@@ -642,12 +642,21 @@
 
   let oldWidth = stage.offsetWidth;
   let oldHeight = stage.offsetHeight;
+  let oldInnerHeight = innerHeight;
   addEventListener("resize", () => {
-    if (oldWidth === stage.offsetWidth && oldHeight === stage.offsetHeight) return;
+    const widthChanged = oldWidth !== stage.offsetWidth;
+    const heightChanged = oldHeight !== stage.offsetHeight || oldInnerHeight !== innerHeight;
+    if (!widthChanged && !heightChanged) return;
     oldWidth = stage.offsetWidth;
     oldHeight = stage.offsetHeight;
+    oldInnerHeight = innerHeight;
+    if (!widthChanged && document.activeElement?.matches("input, textarea")) return;
     resize();
-    setPos(pos);
+    if (widthChanged || (!gliding && !playing && !destination)) {
+      setPos(pos);
+    } else {
+      request();
+    }
   });
 
   for (const type of ["wheel", "touchstart", "pointerdown"]) {

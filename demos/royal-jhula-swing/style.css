@@ -33,7 +33,7 @@ h1,h2,h3{font:400 12.5cqw/1.15 vibes;color:#802f28;margin:2cqw auto}h1{font-size
 .urn,.spray{position:absolute;left:1%;width:26%;bottom:2.4%;filter:drop-shadow(0 1cqw 1cqw #92512330)}.spray{top:10.5%;left:3.4%;width:22.5%;animation:breeze 4s infinite alternate;transform-origin:top center}.right{left:auto;right:1%;transform:scaleX(-1)}.spray.right{right:3.4%;top:10.5%;width:22.5%}
 .bell{position:absolute;left:46%;width:8%;top:4%;transform-origin:top;animation:bell 2.6s ease-in-out infinite alternate}@keyframes bell{from{rotate:-12deg}to{rotate:12deg}}
 #ring{position:relative;aspect-ratio:1;width:97%;margin:3cqw auto 10cqw;touch-action:pan-y;color:#823329;user-select:none}
-.hoop{position:absolute;inset:0;animation:halo 6s ease-in-out alternate infinite}@keyframes halo{to{rotate:3deg}}
+.hoop{position:absolute;inset:0;filter:drop-shadow(0 .45cqw 1cqw #6d3c1218);animation:halo 6s ease-in-out alternate infinite}@keyframes halo{to{rotate:3deg}}
 .ride{position:absolute;top:15%;width:48%;left:26%;height:44%;transform-origin:top;animation:bell 3s ease-in-out alternate infinite;animation-name:rock}
 @keyframes rock{from{rotate:-4deg}to{rotate:4deg}}
 .ride img{position:absolute;bottom:-6%;width:80%;left:10%}.ride i{width:.85cqw;top:0;left:12%;height:81%}.ride i+i{right:12%}
@@ -97,5 +97,5 @@ header:after{inset:91% 4% auto;height:5.2%;background:radial-gradient(ellipse,#5
 #stage{background:transparent;z-index:1;pointer-events:none}
 .names,#skip,#details,#open,header .petals{z-index:2}
 header .bower{position:absolute;inset:0;pointer-events:none;z-index:1;opacity:var(--reveal,0);filter:sepia(.34) saturate(.78)}
-.bower:before,.bower:after{content:"";position:absolute;width:42%;aspect-ratio:1;top:-9cqw;background:url(orn0.webp) left top/contain no-repeat;mask-image:linear-gradient(black 37%,transparent 79%)}
+.bower:before,.bower:after{content:"";position:absolute;width:42%;aspect-ratio:1;top:-9cqw;background:url(orn0.webp?v=6) left top/contain no-repeat;mask-image:linear-gradient(black 37%,transparent 79%)}
 .bower:before{left:-5%}.bower:after{right:-6%;transform:scaleX(-1)}

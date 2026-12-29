@@ -217,8 +217,8 @@ function shower() {
         { opacity: 0, transform: `translate(${x}cqw,${y + 29}cqw) rotate(430deg) rotateY(355deg)` },
       ],
       {
-        duration: 1900 + random() * 1100,
-        delay: random() * 290 + 1540,
+        duration: 2100 + random() * 1200,
+        delay: random() * 360 + 2350,
         easing: "ease-out",
         fill: "both",
       },
@@ -285,7 +285,7 @@ function startCalendar() {
     chosen = day;
     heartTimer = setTimeout(visit, duration);
   }
-  heartTimer = setTimeout(visit, reduceMotion ? 0 : 1870);
+  heartTimer = setTimeout(visit, reduceMotion ? 0 : 450);
 }
 page.onclick = startCalendar;
 window.addEventListener("resize", () => {
@@ -300,7 +300,7 @@ const petalRandom = sequence(371);
 $("#particles").innerHTML = range(
   M.particles,
   (i) =>
-    `<span style="left:${petalRandom() * 99}%;--size:${0.45 + petalRandom() * 1.18}cqw;--alpha:${0.25 + petalRandom() * 0.5};--speed:${8 + 7 * petalRandom()}s;--phase:-${petalRandom() * 16}s;--drift:${petalRandom() * 27 - 12}cqw"><i></i></span>`,
+    `<span style="left:${petalRandom() * 98}%;--size:${1.35 + petalRandom() * 1.75}cqw;--alpha:${0.48 + petalRandom() * 0.42};--speed:${8.5 + 6.5 * petalRandom()}s;--phase:-${petalRandom() * 15}s;--drift:${petalRandom() * 36 - 18}cqw"><i></i></span>`,
 );
 // Observe a small trigger inside each tall section to avoid threshold problems on short screens.
 const targets =

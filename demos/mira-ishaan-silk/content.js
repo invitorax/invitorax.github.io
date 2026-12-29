@@ -147,13 +147,13 @@ const wedding = {
     liftSeconds: 2.15,
     wordsStart: 6.6,
     ready: 8.94,
-    calendarPath: [1, 4, 6, 12, 18, 16, 23, 26, 30],
-    heartStep: 562, // milliseconds between short hops
-    finalHeartStep: 1470, // last glide to wedding.day
+    calendarPath: [3, 9, 22, 18, 28],
+    heartStep: 475, // milliseconds between short hops
+    finalHeartStep: 1100, // last glide to wedding.day (~3s total movement)
     fanRibs: 21,
-    fanSeconds: 3, // Multiply by the event’s fanRate to set its individual duration
+    fanSeconds: 6.2, // Slow, graceful fan unfolding
     curtainSeconds: 2.67, // Laced blinds over the three photographs
-    particles: 24,
+    particles: 38,
     tourByDefault: false,
   },
 };

@@ -54,23 +54,49 @@
   }
 }
 @keyframes flutter {
-  50% {
-    transform: scaleX(0.5);
+  0% {
+    transform: scaleX(1) scaleY(1);
+  }
+  100% {
+    transform: scaleX(0.24) scaleY(0.94);
   }
 }
 @keyframes flutterPath {
   0%,
   100% {
     translate: 0 0;
-    rotate: -17deg;
+    rotate: -24deg;
   }
-  30% {
-    translate: -6cqw 8cqw;
-    rotate: 20deg;
+  25% {
+    translate: -32cqw -6cqw;
+    rotate: -12deg;
   }
-  70% {
-    translate: 2cqw 10cqw;
-    rotate: -18deg;
+  50% {
+    translate: -66cqw 9cqw;
+    rotate: 22deg;
+  }
+  75% {
+    translate: -34cqw 19cqw;
+    rotate: 12deg;
+  }
+}
+@keyframes flutterPathRight {
+  0%,
+  100% {
+    translate: 0 0;
+    rotate: 24deg;
+  }
+  25% {
+    translate: 34cqw -6cqw;
+    rotate: 12deg;
+  }
+  50% {
+    translate: 68cqw 9cqw;
+    rotate: -22deg;
+  }
+  75% {
+    translate: 34cqw 19cqw;
+    rotate: -12deg;
   }
 }
 @keyframes wake {
@@ -109,14 +135,14 @@
   }
 }
 @keyframes beat {
-  0%, 100%, 42% {
+  0%, 100% {
     scale: 1;
   }
-  12% {
+  38% {
     scale: 1.13;
   }
-  26% {
-    scale: 1.07;
+  68% {
+    scale: 1.05;
   }
 }
 @keyframes sunGlow {
@@ -131,10 +157,10 @@
 }
 @keyframes fanBreeze {
   0%, 100% {
-    rotate: -1.35deg;
+    rotate: -0.9deg;
   }
   50% {
-    rotate: 1.35deg;
+    rotate: 0.9deg;
   }
 }
 @keyframes softFloat {
@@ -191,10 +217,16 @@
   animation-duration: 0.73s;
 }
 .butterfly {
-  animation: flutterPath 9s ease-in-out infinite;
+  z-index: 2;
+  will-change: transform;
+  animation: flutterPath 6.8s ease-in-out infinite;
+}
+.event:nth-of-type(even) .butterfly {
+  animation-name: flutterPathRight;
 }
 .wing {
-  animation: flutter 0.89s ease-in-out infinite;
+  transform-origin: 0 0;
+  animation: flutter 0.24s ease-in-out infinite alternate;
 }
 #particles {
   overflow: hidden;
@@ -212,15 +244,19 @@
 .burst {
   display: block;
   width: var(--size);
-  height: calc(var(--size) * 1.7);
-  border-radius: 95% 16% 73% 37%;
-  background: linear-gradient(40deg, #fff3d7, #cf7b92 60%, #a44e6c);
-  animation: tumble 3.9s infinite linear;
+  height: calc(var(--size) * 1.45);
+  border-radius: 92% 18% 76% 32% / 84% 24% 72% 40%;
+  background: radial-gradient(circle at 28% 25%, #fff5f8, #f29db9 48%, #c93d6c 85%, #8f1643);
+  box-shadow: inset 0 0 1px #fff8;
+  animation: tumble 3.8s infinite linear;
   animation-delay: var(--phase);
 }
 #particles span:nth-child(3n) i {
-  background: linear-gradient(50deg, #fff, #eed3a2, #b68053);
-  animation-duration: 2.6s;
+  background: radial-gradient(circle at 30% 25%, #fffdf5, #f6d39c 55%, #c5884f 92%);
+  animation-duration: 3.1s;
+}
+#particles span:nth-child(3n+1) i {
+  background: radial-gradient(circle at 32% 28%, #ffe9f2, #ea769d 54%, #a81c4c 95%);
 }
 .burst {
   position: absolute;
@@ -264,7 +300,7 @@ section.in h2 {
 }
 .paper > *:not(img) {
   opacity: 0;
-  transition: opacity 1.17s 1.54s;
+  transition: opacity 2.0s ease 2.95s;
 }
 .book.in .paper > * {
   opacity: 1;
@@ -308,11 +344,11 @@ section.in h2 {
   opacity: 1;
 }
 .landed .heart {
-  animation: beat 2.35s ease-in-out infinite;
+  animation: beat 0.75s ease-in-out 1 both;
 }
 .event.fan-open .fan {
   transform-origin: 50% 82%;
-  animation: fanBreeze 4.6s ease-in-out infinite;
+  animation: fanBreeze 7.5s ease-in-out infinite;
 }
 body.waiting #intro .panel .corner {
   transform-origin: 20% 0%;
@@ -560,15 +596,15 @@ form h3.in {
   background: linear-gradient(#67153b, #d78db2 25%, #a53364 62%, #731740);
   box-shadow: 0 0.8cqw 1cqw #55333a42;
   transform: rotate(-3deg);
-  transition: translate 0.66s cubic-bezier(0.52, 0.02, 0.29, 1);
+  transition: translate 1.25s cubic-bezier(0.52, 0.02, 0.29, 1);
 }
 .book.in .bookband {
   translate: -104% 0;
 }
 .book .cover {
   transition:
-    transform 1.84s cubic-bezier(0.48, 0.01, 0.54, 1) 1.119s,
-    opacity 0.42s 2.43s;
+    transform 3.5s cubic-bezier(0.38, 0.02, 0.35, 1) 1.35s,
+    opacity 0.65s 4.1s;
 }
 .book .textile .corner {
   height: 33%;

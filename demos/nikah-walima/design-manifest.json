@@ -1,0 +1,35 @@
+{
+  "designId": "nikah-walima",
+  "name": "Nikah & Walima Sanctuary",
+  "templateType": "temple-gate-html",
+  "features": [
+    "music-player",
+    "countdown",
+    "maps-links",
+    "rsvp",
+    "temple-gate",
+    "door-entrance",
+    "scroll-motion",
+    "bird-flock-canvas",
+    "hanging-chimes",
+    "rotating-gallery",
+    "whatsapp-rsvp"
+  ],
+  "eventsCount": 4,
+  "gallerySlotsCount": 5,
+  "requiredFields": [
+    "groom",
+    "bride",
+    "date",
+    "venue"
+  ],
+  "optionalFields": [
+    "groomParents",
+    "brideParents",
+    "events",
+    "photos",
+    "music",
+    "note",
+    "mapsLink"
+  ]
+}

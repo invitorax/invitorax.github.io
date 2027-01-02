@@ -142,21 +142,33 @@ function fit() {
 history.scrollRestoration = "manual";
 
 window.addEventListener("resize", fit);
-window.addEventListener("load", async () => {
-  await Promise.all([
-    document.fonts.ready,
-    silk.ready,
-    ...all("img").map((im) => im.decode().catch(() => {})),
-  ]);
+fit();
+if (document.fonts && document.fonts.ready) {
+  document.fonts.ready.then(fit).catch(() => {});
+}
+async function startInvitation() {
+  const waitFonts =
+    document.fonts && document.fonts.ready
+      ? Promise.race([document.fonts.ready, new Promise((r) => setTimeout(r, 200))])
+      : Promise.resolve();
+  await Promise.all([silk.ready, waitFonts]);
   if (!silk.compile()) {
     const note = $("#loadNote");
-    if (note)
+    if (note) {
+      note.hidden = false;
+      note.style.display = "grid";
       note.textContent =
         "The bow and curtain files could not load. Extract the entire ZIP and open index.html in Chrome.";
+    }
     return;
   }
   document.body.classList.remove("loading");
   fit();
   if (document.getElementById("tuner")) return setupTuner();
   begin(M.tourByDefault || new URLSearchParams(location.search).has("tour"));
-});
+}
+if (document.readyState === "loading") {
+  document.addEventListener("DOMContentLoaded", startInvitation, { once: true });
+} else {
+  startInvitation();
+}

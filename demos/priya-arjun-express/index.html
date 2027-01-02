@@ -10,7 +10,11 @@
 <link rel="stylesheet" href="styles.css">
 <link rel="preload" as="font" href="assets/serif.ttf" type="font/ttf" crossorigin="">
 <link rel="preload" as="font" href="assets/script.woff2" type="font/woff2" crossorigin="">
+<link rel="preload" as="font" href="assets/sans.ttf" type="font/ttf" crossorigin="">
 <link rel="modulepreload" href="vendor/three.module.min.js">
+<link rel="modulepreload" href="lighting.js">
+<link rel="modulepreload" href="railway.js">
+<link rel="modulepreload" href="app.js">
 </head>
 <body>
 <div id="distance" aria-hidden="true"></div>
@@ -21,7 +25,7 @@
 </header>
 <main id="stage" class="stage" aria-label="Animated wedding invitation">
  <div id="landscape" class="landscape" aria-hidden="true">
-  <canvas id="world"></canvas><video id="movie" playsinline="" muted="" preload="auto" hidden=""></video><div id="light"></div>
+  <canvas id="world"></canvas><video id="movie" playsinline="" muted="" preload="none" hidden=""></video><div id="light"></div>
   <div id="letterSign" hidden="">LETTERS</div>
   <div class="office-sign" id="ticketSign" hidden="">TICKETS</div>
   <div class="station-names" id="stationNames" hidden=""><span class="plate-name"></span><span class="plate-amp">&amp;</span><span class="plate-name"></span></div>
@@ -186,7 +190,6 @@
   </div>
   <button class="nav-button" id="next" aria-label="Next stop"><span class="chevron"></span></button>
  </nav>
- <div class="loading" id="loading" aria-hidden="true"><span>Preparing the Wedding Express</span></div>
 </main>
 <aside class="comparison" id="comparison" hidden="">
  <div class="comparison-header"><div><span class="kicker">SIDE BY SIDE</span><h2>Reference &amp; invitation</h2></div><button id="closeCompare" aria-label="Close comparison">×</button></div>

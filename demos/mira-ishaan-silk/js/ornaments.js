@@ -7,8 +7,8 @@ const $ = (s, el = document) => el.querySelector(s),
 const range = (n, cb) => Array.from({ length: n }, (_, i) => cb(i)).join("");
 const svg = (box, markup, cls = "") =>
   `<svg class="${cls}" viewBox="${box}" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">${markup}</svg>`;
-const image = (file, cls, alt = "") =>
-  `<img class="${cls}" draggable="false" src="${file}" alt="${alt}">`;
+const image = (file, cls, alt = "", lazy = false) =>
+  `<img class="${cls}" decoding="async"${lazy ? ' loading="lazy"' : ""} draggable="false" src="${file}" alt="${alt}">`;
 const corner = (right = false) => image(A.corner, "corner" + (right ? " mirror" : ""));
 const ganesh = svg(
   "0 0 100 90",

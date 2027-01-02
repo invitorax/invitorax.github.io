@@ -732,7 +732,6 @@ document.addEventListener("visibilitychange",()=>{
 });
 async function boot(){
   measure();setMode(mode);toggleComparison(compare,recording);
-  await new Promise(r=>requestAnimationFrame(r));
   try{
     if(!world.getContext("webgl2",{antialias:true,alpha:false,powerPreference:"high-performance"}))throw new Error("Use film");
     draw=createJourney(world,null);if(!recording){draw(t,t);typeset(t);stage.classList.add("ready")}
@@ -751,4 +750,4 @@ async function boot(){
   }
   requestAnimationFrame(tick)
 }
-boot()
+requestAnimationFrame(()=>{boot()})

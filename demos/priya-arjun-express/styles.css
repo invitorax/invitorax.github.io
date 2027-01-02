@@ -80,10 +80,7 @@ button,input,select,textarea{font:inherit}
 .shade{background:linear-gradient(0deg,#1e081875,transparent 17%),radial-gradient(ellipse 46% 26% at 50% 18%,#fff1ed63,transparent);pointer-events:none}
 .stage[data-scene="7"] .shade{background:linear-gradient(0deg,#00092085,transparent 22%,#0d0b330e)}
 .stage[data-scene="3"] .shade{background:linear-gradient(0deg,#16081770,transparent 14%),radial-gradient(ellipse 42% 25% at 50% 24%,#ffeedbee 20%,#ffe1d094 70%,transparent)}
-.loading{inset:0;display:grid;place-items:center;position:absolute;background:linear-gradient(#d4bcd8,#ffe2c8);z-index:16;font:italic 1.7rem var(--serif);color:var(--wine);text-align:center;transition:opacity .35s}
-.loading span{animation:waiting 1.3s infinite alternate}
-@keyframes waiting{to{opacity:.52}}
-.ready .loading{opacity:0;visibility:hidden;pointer-events:none;transition:opacity .35s,visibility .35s}
+.landscape{background:linear-gradient(#d4bcd8,#ffe2c8)}
 .topbar{position:absolute;left:0;top:0;right:0;display:flex;align-items:center;justify-content:space-between;padding:max(16px,env(safe-area-inset-top)) 24px;z-index:18;pointer-events:none}
 .topbar button{pointer-events:auto}
 .brand,.quiet{border:none;display:inline-flex;align-items:center;background:#fffaefa8;backdrop-filter:blur(12px);box-shadow:0 1px 5px #4822370a;border:1px solid #ffffff77;border-radius:30px;min-height:38px;gap:10px;padding:0 14px;color:#422630;font-size:.89rem}

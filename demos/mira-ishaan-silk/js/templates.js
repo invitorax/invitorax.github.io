@@ -124,7 +124,7 @@ $("#moments").innerHTML =
     .map(
       (photo, i) => `
  <figure id="photo${i}">${sprig(i % 2 === 0)}
-  <div class="frame">${image(photo.file, "photo", e(photo.caption))}${veil()}${ornament}</div>
+  <div class="frame">${image(photo.file, "photo", e(photo.caption), true)}${veil()}${ornament}</div>
   <div class="pins"><i></i><i></i></div>
   <figcaption>${e(photo.caption)}</figcaption>
  </figure>`,
@@ -139,7 +139,7 @@ $("#venue").innerHTML =
   sprig(true) +
   title([W.meet, W.city]) +
   `
- <a target="_blank" rel="noopener" href="${e(url)}" class="hotel" aria-label="${e(W.directionsButton)}">${image(A.hotel, "", "")}<i></i></a>
+ <a target="_blank" rel="noopener" href="${e(url)}" class="hotel" aria-label="${e(W.directionsButton)}">${image(A.hotel, "", "", true)}<i></i></a>
  <div class="address"><h3>${e(W.venue)}</h3><p>${W.address.map(e).join("<br>")}</p>
  <i>${e(W.directions)}</i><a class="link" href="${e(url)}" target="_blank" rel="noopener">${e(W.directionsButton)}</a></div>`;
 const R = W.rsvp;
@@ -147,7 +147,7 @@ $("#reply").innerHTML =
   title(W.reply) +
   `<div class="deadline">${e(W.deadline)}</div>
  <form autocomplete="on">
- <div class="decoration">${image(A.lace, "lace")}${pearlSwag}${ornament}</div>
+ <div class="decoration">${image(A.lace, "lace", "", true)}${pearlSwag}${ornament}</div>
  <h3>${e(R.dear)} ${e(bride.name)} &amp; ${e(groom.name)},</h3>
  <label>${e(R.name)}<input required type="text" name="guest" maxlength="90" autocomplete="name" pattern=".*\\S.*"></label>
  <p>${e(R.join)}</p>
@@ -163,5 +163,5 @@ $("#reply").innerHTML =
  <small>${e(R.info)}</small>
  </form>`;
 $("#farewell").innerHTML =
-  `<div class="finalBow">${image(A.bow, "bowArt")}${ornament}</div><i>${e(W.goodbye)}</i>${names}
-<button class="link" data-replay>${e(W.again)}</button>${image(A.border, "border")}`;
+  `<div class="finalBow">${image(A.bow, "bowArt", "", true)}${ornament}</div><i>${e(W.goodbye)}</i>${names}
+<button class="link" data-replay>${e(W.again)}</button>${image(A.border, "border", "", true)}`;

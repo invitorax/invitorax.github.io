@@ -393,7 +393,7 @@ function panelAt(time){
     if(q("#matchCaption").textContent!==text)q("#matchCaption").textContent=text;
     timeline.value=frame;timeline.setAttribute("aria-valuetext","Frame "+(frame+1)+" of "+frameCount)
   }
-  stage.style.setProperty("--veil",String((mode==="held"&&!compare&&time<.15)?0:1-ease((time-.46)/.42)));
+  stage.style.setProperty("--veil",String(compare?1-ease((time-.46)/.42):0));
   // Under heavy scrubbing the decoded picture can trail the scroll position.
   // Keep the date, ticket and postcard tied to the picture being displayed.
   if((i===1||i===5||i===6)&&videoMode&&!recording&&world.hidden){

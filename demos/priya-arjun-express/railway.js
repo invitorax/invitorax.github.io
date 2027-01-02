@@ -375,16 +375,16 @@ function garland(b,A,B,sag,r=.06,stripes=false){
 }
 function skyDome(scene){
   const material=new T.ShaderMaterial({depthWrite:false,side:T.BackSide,
-    uniforms:{heading:{value:-.36},night:{value:0},dusk:{value:0}},
+    uniforms:{heading:{value:-.36},night:{value:0},dusk:{value:0},tm:{value:0}},
     vertexShader:'varying vec3 v; void main(){v=position;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}',
-    fragmentShader:`varying vec3 v;uniform float night,dusk,heading;
+    fragmentShader:`varying vec3 v;uniform float night,dusk,heading,tm;
     float hash(vec2 p){return fract(sin(dot(mod(p,157.0),vec2(41.74,12.431)))*2345.12);}
     float noise(vec2 p){
        vec2 i=floor(p), f=fract(p);f=f*f*(3.-2.*f);
        return mix(mix(hash(i),hash(i+vec2(1,0)),f.x),mix(hash(i+vec2(0,1)),hash(i+1.),f.x),f.y);}
     void main(){
       vec3 d=normalize(v);float h=max(0.,d.y);
-      vec2 uv=vec2(d.x-.48*d.z,h*2.8);
+      vec2 uv=vec2(d.x-.48*d.z+tm*.0075,h*2.8+tm*.0015);
       float f=.51*noise(uv*4.)+.27*noise(uv*8.)+.14*noise(uv*16.)+.08*noise(uv*32.);
       float dist=length(d-normalize(vec3(heading,.225-.052*smoothstep(-.13,.068,heading),-1.)));
       float cloud=smoothstep(.37,.86,f)*(1.-smoothstep(.15,.53,h));
@@ -405,7 +405,8 @@ function skyDome(scene){
       vec3 dark=mix(vec3(.453,.366,.705),vec3(.197,.195,.547),smoothstep(-.1,.61,h));
       dark=mix(dark,vec3(.177,.195,.344),.94*(1.-smoothstep(mountain*.814,mountain*.82+.018,h)));
       vec2 st=vec2(d.x-d.z*.29,h)*123.;float star=hash(floor(st));
-      dark+=vec3(.96,.86,.66)*step(.982,star)*(1.-smoothstep(.01,.14,length(fract(st)-.5)));
+      float twinkle=.64+.36*sin(tm*2.8+star*147.2);
+      dark+=vec3(.96,.86,.66)*twinkle*step(.982,star)*(1.-smoothstep(.01,.14,length(fract(st)-.5)));
       gl_FragColor=vec4(mix(col,dark,night),1.);
       #ifndef OFFLINE
       gl_FragColor.rgb=pow(max(gl_FragColor.rgb,vec3(0.)),vec3(2.2));
@@ -692,16 +693,16 @@ function locomotiveModel(world,a){
     const active=pose.t<10.08||pose.t>36.7;
     for(const o of [root,...cars,...steam])o.visible=active;
     if(!active)return;
-    const d=pose.train;headGlow.scale.setScalar(.956+pose.night*.491);
+    const d=pose.train;headGlow.scale.setScalar((.956+pose.night*.491)*(1.+.075*sin(tm*3.8)));
     locate(root,d,3.5);
     wheels.forEach(o=>o.wheel.rotation.x=-d/o.r);
     for(const rod of rods){rod.position.y=.805+.324*cos(d/.65);rod.position.z=-3.11+-.324*sin(d/.65)}
     cars.forEach((car,i)=>locate(car,d+13.124+i*11.33,0));
     steam.forEach((o,i)=>{
-      let k=(i/steam.length+tm*.299)%1, size=.48+k*2.66;
-      o.position.copy(root.position);o.position.x+=.09*sin(8*k+tm)+k*(1.931+.462*sin(4*k+tm));
-      o.position.z-=.8+k*k*4.62;o.position.y=4.46+5.39*k;
-      o.material.opacity=.173*(1-k)**1.13;o.scale.set(size,size*1.7,1)
+      let k=(i/steam.length+tm*.33)%1, size=.48+k*3.05;
+      o.position.copy(root.position);o.position.x+=.14*sin(8*k+tm*1.4)+k*(2.15+.58*sin(4*k+tm*1.1));
+      o.position.z-=.8+k*k*4.85;o.position.y=4.46+5.65*k;
+      o.material.opacity=.195*(1-k)**1.12;o.scale.set(size,size*1.65,1)
     })
   }
 }
@@ -1239,7 +1240,13 @@ function station(world,a,start,arrive=false){
     root.visible=arrive?pose.s < -89:pose.s > -77;
     apron.visible=pose.t<4&&pose.fov>51;
     gate.root.visible=!arrive;
-    if(root.visible)swing.forEach((o,i)=>{o.rotation.x=.123*sin(t*1.54+i*1.3);o.rotation.z=.081*sin(t*1.34+i)})
+    if(root.visible){
+      swing.forEach((o,i)=>{
+        o.rotation.x=.16*sin(t*1.62+i*1.3);o.rotation.z=.11*sin(t*1.38+i);
+        const halo=o.children[o.children.length-1];
+        if(halo&&halo.isSprite)halo.scale.setScalar(.69*(1+.1*sin(t*3.6+i*1.7)))
+      })
+    }
   }
 }
 
@@ -1450,12 +1457,17 @@ function countryside(world,a,instanceTrees){
       world.add(mesh);groves.push({mesh,items})
     }
   }
-  return pose=>{
+  return (pose,tm=0)=>{
+    a.water.map.offset.x=(tm*.02)%1;
+    a.water.map.offset.y=.025*sin(tm*.95);
     horizonGrove.visible=pose.t>34;
     reflection.visible=pose.t>=15.47&&pose.t<=21.62;
     for(const {s,root} of chunks)root.visible=abs(s-pose.s)<95&&(s>pose.s-22||abs(pose.yaw)>.44);
     if(!instanceTrees){
-      for(const {tree,root} of palmTrees)if(root.visible)tree.rotation.y=-pose.yaw;
+      for(const {tree,root} of palmTrees)if(root.visible){
+        tree.rotation.y=-pose.yaw;
+        tree.rotation.z=.024*sin(tm*1.25+tree.position.x*.32+tree.position.z*.21)
+      }
       return
     }
     const c=cos(pose.yaw),s=sin(pose.yaw);
@@ -1464,7 +1476,9 @@ function countryside(world,a,instanceTrees){
       for(const {tree,root} of items){
         if(!root.visible)continue;
         const {x,y,z}=tree.position,{x:w,y:h}=tree.scale;
-        m.set(c*w,0,-s,x, 0,h,0,y, s*w,0,c,z, 0,0,0,1);
+        const sw=.026*sin(tm*1.25+x*.32+z*.21),ca=cos(sw),sa=sin(sw);
+        const px=x-.5*h*c*sa,py=(y-.5*h)+.5*h*ca,pz=z-.5*h*s*sa;
+        m.set(c*ca*w,-c*sa*h,-s,px, sa*w,ca*h,0,py, s*ca*w,-s*sa*h,c,pz, 0,0,0,1);
         mesh.setMatrixAt(count++,m)
       }
       mesh.count=count;mesh.instanceMatrix.needsUpdate=true
@@ -1619,17 +1633,32 @@ export function makeWorld(instanceTrees=false,atlas=null){
   world.fog=new T.FogExp2(0xffdaca,.0053);
   world.add(camera,ambient,light);light.position.set(6,11,4);
   const sky=skyDome(world),a=makeAssets(atlas),fields=countryside(world,a,instanceTrees),departure=station(world,a,0),arrival=station(world,a,-180,true),train=locomotiveModel(world,a),meal=dining(world);
-  const petals=new T.InstancedMesh(new T.IcosahedronGeometry(1,0),new T.MeshBasicMaterial(),164);
-  const specs=Array.from({length:164},(_,i)=>{
-    petals.setColorAt(i,color(['#fbbe40','#e28061','#fbe2bd','#f09994','#e18616'][i%5]));
-    return {x:R()*23-11.5,y:R()*13,z:R()*26-4,h:.013+R()*.026,a:R()*TAU}
+  const petals=new T.InstancedMesh(new T.IcosahedronGeometry(1,0),new T.MeshBasicMaterial(),220);
+  const specs=Array.from({length:220},(_,i)=>{
+    petals.setColorAt(i,color(['#fbbe40','#e8697c','#fbe2bd','#f794ac','#ea7e16','#ffc857'][i%6]));
+    return {x:R()*25-12.5,y:R()*14,z:R()*28-4,h:.024+R()*.034,a:R()*TAU}
   });
   petals.frustumCulled=false;world.add(petals);
   const petal=new T.Object3D();
+  // Animated fluttering butterflies along station gardens and countryside route
+  const wingGeo=new T.PlaneGeometry(.13,.19);
+  wingGeo.translate(.065,0,0);
+  const butterflies=Array.from({length:16},(_,i)=>{
+    const g=new T.Group();
+    const col=['#ffb838','#ff77a8','#66c8ff','#fff1b8','#e85c8a'][i%5];
+    const wm=new T.MeshBasicMaterial({color:col,side:T.DoubleSide});
+    const wL=new T.Mesh(wingGeo,wm),wR=new T.Mesh(wingGeo,wm);
+    wR.scale.x=-1;g.add(wL,wR);g.frustumCulled=false;world.add(g);
+    const sz=i<5?-(1+i*2.6):i<9?-(44+(i-5)*3.5):i<12?-(76+(i-9)*7):-(144+(i-12)*7);
+    const ox=i<5?(i%2===0?-3.2:2.4):i<9?-6.5:(i%2===0?-4.8:4.2);
+    const zone={bx:track(sz)+ox,by:2.05+(i%3)*.45,bz:sz};
+    return {g,wL,wR,zone,phase:i*.95,r:.75+((i*37)%100)/100}
+  });
   function update(t,tm,aspect){
     const pose=cameraPose(t,aspect),{x,s,y,yaw,pitch,fov,night,sunset}=pose;
     orientCamera(camera,pose,aspect);
     sky.material.uniforms.heading.value=timing([[0,-.36],[17.8,-.366],[18.56,-.26],[19.71,.053],[20.66,.62],[21.36,1.65]],t);
+    sky.material.uniforms.tm.value=tm;
     sky.position.copy(camera.position);sky.material.uniforms.dusk.value=sunset;sky.material.uniforms.night.value=night;
     light.intensity=2.18-sunset*.17-night*.045;
     const platformLight=smooth(20.58,22.53,t)-smooth(36.1,37.62,t);
@@ -1638,15 +1667,25 @@ export function makeWorld(instanceTrees=false,atlas=null){
     light.color.set(0xfff6ea).lerp(color('#ffdfad'),sunset).lerp(color('#fff1f4'),platformLight).lerp(color('#ffbb77'),night);
     light.position.set(5-2.916*platformLight,10-sunset*3,4);
     world.fog.color.set(0xe8d0df).lerp(color('#e6bec3'),sunset).lerp(color('#332766'),night);
-    fields(pose);departure(pose,tm);arrival(pose,tm);train(pose,tm);meal(pose,camera,aspect);
-    petals.visible=(s>-31&&s<22||s< -148);
-    if(petals.visible)specs.forEach(({x:dx,y:dy,z,h,a},i)=>{
-      const floor=Math.floor((s-z+4)/26);
-      petal.position.set(track(s)-4+dx+.73*sin(a+tm),12-((dy+tm*.69)%13),-(z+(floor+1)*26));
-      petal.scale.set(h,1.59*h,h*.275);petal.rotation.set(a+tm*1.415,a+tm,tm*.85);
+    fields(pose,tm);departure(pose,tm);arrival(pose,tm);train(pose,tm);meal(pose,camera,aspect);
+    petals.visible=true;
+    specs.forEach(({x:dx,y:dy,z,h,a},i)=>{
+      const floor=Math.floor((s-z+4)/28);
+      petal.position.set(track(s)-3+dx+.95*sin(a+tm*1.2),13-((dy+tm*.92)%14),-(z+(floor+1)*28));
+      petal.scale.set(h,1.62*h,h*.3);petal.rotation.set(a+tm*1.65,a+tm*1.15,tm*1.1);
       petal.updateMatrix();petals.setMatrixAt(i,petal.matrix)
     });
     petals.instanceMatrix.needsUpdate=true;
+    butterflies.forEach(({g,wL,wR,zone,phase,r})=>{
+      const dist=abs(zone.bz-s);
+      g.visible=dist<34&&night<.7;
+      if(!g.visible)return;
+      const fx=zone.bx+cos(tm*1.2+phase)*r*1.8,fy=zone.by+sin(tm*2.3+phase)*.55,fz=zone.bz+sin(tm*.9+phase)*r*2.2;
+      g.position.set(fx,fy,fz);
+      g.rotation.set(.25,Math.atan2(-sin(tm*1.2+phase)*1.2,cos(tm*.9+phase)*.9),0);
+      const flap=.95*sin(tm*13.5+phase*2.1);
+      wL.rotation.y=flap;wR.rotation.y=-flap
+    });
     return pose
   }
   return {world,camera,update}

@@ -248,7 +248,7 @@ if(atFrame && prev?.name && startFrame/fps>=scenes[5].start && startFrame/fps<sc
   replyStarted=false;
   followTicket(startFrame/fps)
 }
-let mode=reduce||compare||atFrame?"held":"arrival",t=compare||atFrame ? startFrame/fps : reduce ? 3.6 : 0,life=t,target=3.6;
+let mode=reduce||compare||atFrame?"held":"play",t=compare||atFrame ? startFrame/fps : reduce ? 3.6 : 0,life=t,target=reduce||compare||atFrame?3.6:end;
 let anchorWidth=0,anchorHeight=0,scrollScale=0,ambientTime=0;
 let scene=-1,last=0,dirty=true,draw=null,videoMode=false,aspectName="",swipe=null;
 let speed=0,expectedScroll=0,scrollRange=1,origin=0,duration=0,travelAge=0;
@@ -707,7 +707,7 @@ function tick(now){
         draw(sample,sample);typeset(sample)
       }else{draw(t,life);typeset(t)}
       stage.classList.add("ready");
-      if(active){
+      if(active&&t>.35){
         slowFrames=delta>.032?slowFrames+1:Math.max(0,slowFrames-1);
         if(slowFrames>14){
           // Remain on the live camera at lower pixel density when possible.

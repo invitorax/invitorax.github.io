@@ -93,8 +93,8 @@ button,input,select,textarea{font:inherit}
 .top-actions{display:flex;gap:8px}
 .quiet:hover,.brand:hover,.quiet[aria-pressed=true]{background:#fff9ef}
 .quiet .playmark{font-size:.69rem}
-#auto{color:#fff1d7;background:#143f36f0;border:1px solid #fae7bb77}
-#auto:hover{background:#205747}
+#auto{color:#fff1d7;background:#143f36f0;border:1px solid #fae7bb77;transition:transform .2s ease,background .2s ease,box-shadow .3s ease}
+#auto:hover{background:#205747;transform:translateY(-1px)}
 .scene-number{display:none}
 .overlay{position:absolute;inset:0;text-align:center;color:var(--wine);z-index:3;pointer-events:none}
 .panel{position:absolute;inset:0;padding:clamp(62px,9cqh,122px) 12px 0;animation:arrive .53s ease-out both;text-shadow:0 1px 13px #fff2ee98}
@@ -108,7 +108,9 @@ button,input,select,textarea{font:inherit}
 .hero .kicker{margin-top:1.75cqh}
 .panel:not(.paper)>.ticket-button,.panel .action-row{position:absolute;left:50%;transform:translateX(-50%);bottom:calc(var(--gap) + 59px);display:flex;justify-content:center;white-space:nowrap;text-shadow:none;gap:10px;max-width:96%}
 .ticket-button,.secondary{min-height:39px;border-radius:3px;font:500 .92rem var(--sans);padding:9px 21px;letter-spacing:.02em}
-.ticket-button{border-color:#f1d4a4;background:#133c32;box-shadow:0 2px 12px #25161830}
+.ticket-button{border-color:#f1d4a4;background:#133c32;box-shadow:0 2px 12px #25161830;transition:transform .22s ease,background .2s ease,box-shadow .3s ease}
+@keyframes panelGlow{0%,100%{box-shadow:0 2px 12px #25161830}50%{box-shadow:0 4px 18px rgba(241,212,164,.42),0 2px 12px #25161830}}
+.stage:not(.running) .panel:not(.paper)>.ticket-button{animation:panelGlow 2.8s ease-in-out infinite}
 .panel:not(.paper)>.ticket-button:hover{background:#22594a}
 .panel:not(.paper)>.inline-action{position:absolute;bottom:calc(var(--gap) + 59px);left:calc(50% + 115px);padding:10px 16px;margin:0;border-radius:3px;background:#fff6e9ed;color:#234639;font-size:.9rem;text-shadow:none;text-decoration:none}
 .running .panel:not(.paper)>.ticket-button,.running .panel:not(.paper) [data-next],.running .panel:not(.paper)>.inline-action{display:none}

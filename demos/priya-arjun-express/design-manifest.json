@@ -1,0 +1,35 @@
+{
+  "designId": "priya-arjun-express",
+  "name": "The Wedding Express",
+  "templateType": "wedding-express-3d",
+  "features": [
+    "music-player",
+    "maps-links",
+    "rsvp",
+    "webgl2-3d-train",
+    "station-typography",
+    "interactive-ticket-rsvp",
+    "postcard-guestbook",
+    "calendar-ics",
+    "day-to-night-lighting",
+    "background-music",
+    "reference-compare"
+  ],
+  "eventsCount": 2,
+  "gallerySlotsCount": 0,
+  "requiredFields": [
+    "groom",
+    "bride",
+    "date",
+    "venue"
+  ],
+  "optionalFields": [
+    "groomParents",
+    "brideParents",
+    "events",
+    "photos",
+    "music",
+    "note",
+    "mapsLink"
+  ]
+}

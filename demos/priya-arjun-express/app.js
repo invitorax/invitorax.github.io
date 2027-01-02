@@ -229,7 +229,7 @@ musicToggle.addEventListener("click",async()=>{if(music.paused){try{await music.
 music.addEventListener("pause",()=>musicState(false));music.addEventListener("play",()=>musicState(true));
 
 const world=q("#world"),movie=q("#movie"),site=q("#site"),panels=qa(".panel"),auto=q("#auto"),both=q("#playComparison");
-const reduce=matchMedia("(prefers-reduced-motion: reduce)").matches;
+const reduce=new URLSearchParams(location.search).get("reduced")==="1";
 const frameCount=1189, fps=30, end=(frameCount-1)/fps;
 const frameIndex=seconds=>Math.min(frameCount-1,Math.max(0,Math.floor(seconds*fps+.00001)));
 const timeline=q("#timeline"),bar=q("#routeProgress"),rail=q("#distance");

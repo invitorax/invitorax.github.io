@@ -201,7 +201,6 @@ button,input,select,textarea{font:inherit}
   .compare-actions{grid-column:2;grid-row:2;display:flex;flex-direction:column;margin:auto 0}
   .match-caption{grid-column:2;grid-row:3}
 }
-@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important}}
 
 
 /* The two pictures share a frame size and a single time base. */

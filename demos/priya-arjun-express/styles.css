@@ -875,3 +875,19 @@ html:has(#ticketDialog[open]){overflow:hidden}
     opacity:var(--postal-focus,0)
  }
 }
+.route-controls,
+.panel:not(.paper)>.ticket-button,
+.panel:not(.paper)>.inline-action,
+.panel:not(.paper)>.action-row,
+.panel:not(.paper)>[data-next],
+.panel .to-post,
+.panel .night-stop{
+  display:none!important;
+  pointer-events:none!important
+}
+@container (max-height:875px), (aspect-ratio < 41/50){
+ .site:not(.comparing) .stage[data-scene="5"]:not(.running) .overlay:not([inert]) #ticketZoom,
+ .site:not(.comparing) .stage[data-scene="6"]:not(.running) .overlay:not([inert]) #ticketZoom{
+   bottom:max(18px,env(safe-area-inset-bottom))
+ }
+}

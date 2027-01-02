@@ -286,6 +286,26 @@ function horizonFoliage(variant){
 function radial(stops,size=128){return texture(size,size,(c,n)=>{
   const g=c.createRadialGradient(n/2,n/2,0,n/2,n/2,n/2);stops.forEach((s,j)=>g.addColorStop(j/(stops.length-1),s));c.fillStyle=g;c.fillRect(0,0,n,n)
 })}
+function steamPuff(){return texture(256,256,(c,n)=>{
+  // Sculpted painterly locomotive steam cloud with warm crest highlight and lilac mist underside
+  const puffs=[
+    [128,142,84,'226,204,224',.26],
+    [92,134,62,'238,220,234',.24],
+    [164,132,64,'238,220,234',.22],
+    [124,108,68,'255,250,245',.34],
+    [94,104,50,'255,248,242',.28],
+    [156,108,52,'255,248,242',.26],
+    [118,82,46,'255,254,251',.32],
+    [144,86,42,'255,254,251',.28]
+  ];
+  for(const [x,y,r,rgb,a] of puffs){
+    const g=c.createRadialGradient(x,y,r*.08,x,y,r);
+    g.addColorStop(0,`rgba(${rgb},${a})`);
+    g.addColorStop(.54,`rgba(${rgb},${(a*.52).toFixed(2)})`);
+    g.addColorStop(1,`rgba(${rgb},0)`);
+    c.fillStyle=g;c.fillRect(0,0,n,n)
+  }
+})}
 function board(text,bg,accent,ink,sz=110,w=768,h=256){
   return texture(Math.round(w*1.5),Math.round(h*1.5),c=>{
     c.scale(1.5,1.5);
@@ -545,7 +565,7 @@ function makeAssets(atlas){
   const shadow=new T.MeshBasicMaterial({map:radial(['#261325d6','#331b2790','#3c223800'],256),transparent:true,depthWrite:false});
   return {
     shadow,halo:new T.SpriteMaterial({map:radial(['#fff8bcff','#ffc45282','#ff922424','#ff7d1900'],256),blending:T.AdditiveBlending,depthWrite:false,transparent:true}),
-    vapor:new T.SpriteMaterial({map:radial(['#fff7f9e8','#fff8f7b8','#fff6ed4d','#fff8eb00'],256),transparent:true,depthWrite:false}),
+    vapor:new T.SpriteMaterial({map:steamPuff(),transparent:true,depthWrite:false}),
     tiles:mat(repeat(tiles,2.125,7.1)),turf:mat(repeat(turf,15,2)),water:mat(repeat(water,12,3)),bed:mat(repeat(gravel,1,1)),
     roof:mat(repeat(roofTiles,1.4,6.4)),
     trees:Array.from({length:10},(_,i)=>mat(leafMap(i),{alphaTest:.16,side:T.DoubleSide})),
@@ -718,25 +738,45 @@ function locomotiveModel(world,a){
     for(let j=1;j<9;j++)veranda.cyl(iron,side*1.485,1.56,-j*.148,.016,.91);
   }
   veranda.box(gold,0,2.071,-1.339,3.112,.07,.069);veranda.finish();
-  const steam=Array.from({length:24},()=>{let o=new T.Sprite(a.vapor.clone());world.add(o);return o});
+  const steam=Array.from({length:28},()=>{let o=new T.Sprite(a.vapor.clone());world.add(o);return o});
+  const plume=Array.from({length:34},()=>{let o=new T.Sprite(a.vapor.clone());world.add(o);return o});
   function locate(obj,d,offset){
     const s=atDistance(d+offset),theta=tangent(s);
     obj.position.set(track(s)-sin(theta)*offset,0,-s+cos(theta)*offset);obj.rotation.y=-theta
   }
   return (pose,tm)=>{
-    const active=pose.t<10.08||pose.t>36.7;
-    for(const o of [root,...cars,...steam])o.visible=active;
+    const t=pose.t,active=t<11.6||t>36.4;
+    for(const o of [root,...cars])o.visible=t<10.4||t>36.7;
+    for(const o of steam)o.visible=active;
+    const departEnv=smooth(4.85,5.85,t)*(1-smooth(10.35,12.1,t));
+    for(const o of plume)o.visible=departEnv>.01;
+    if(departEnv>.01){
+      const trackHead=lerp(24,42,clamp((t-4.85)/5.8));
+      plume.forEach((o,i)=>{
+        const k=(i/plume.length+tm*.42)%1;
+        const burst=sin(k*TAU*2.5)*.22;
+        const s0=trackHead+i*.16-k*4.2;
+        const drift=(k**.88)*4.4+.38*sin(tm*1.4+i*1.3);
+        const w=(.78+k*2.15)*(0.85+.35*departEnv)*(1+burst*.18);
+        o.position.set(track(s0)-.95+drift, .72+pow(k,.84)*4.1+.22*cos(tm*1.2+i), -s0);
+        o.material.opacity=min(.36,departEnv*sin(PI*clamp(k,.03,.97))*(.38+.12*sin(i*1.7)));
+        o.scale.set(w*1.32,w*.88,1)
+      })
+    }
     if(!active)return;
     const d=pose.train;headGlow.scale.setScalar((.956+pose.night*.491)*(1.+.075*sin(tm*3.8)));
-    locate(root,d,3.5);
-    wheels.forEach(o=>o.wheel.rotation.x=-d/o.r);
-    for(const rod of rods){rod.position.y=.805+.324*cos(d/.65);rod.position.z=-3.11+-.324*sin(d/.65)}
-    cars.forEach((car,i)=>locate(car,d+13.124+i*11.33,0));
+    if(t<10.4||t>36.7){
+      locate(root,d,3.5);
+      wheels.forEach(o=>o.wheel.rotation.x=-d/o.r);
+      for(const rod of rods){rod.position.y=.805+.324*cos(d/.65);rod.position.z=-3.11+-.324*sin(d/.65)}
+      cars.forEach((car,i)=>locate(car,d+13.124+i*11.33,0));
+    }
+    const chug=t>4.8&&t<11.6?1.15:t>36.4?1.05:.85;
     steam.forEach((o,i)=>{
-      let k=(i/steam.length+tm*.33)%1, size=.48+k*3.05;
-      o.position.copy(root.position);o.position.x+=.14*sin(8*k+tm*1.4)+k*(2.15+.58*sin(4*k+tm*1.1));
-      o.position.z-=.8+k*k*4.85;o.position.y=4.46+5.65*k;
-      o.material.opacity=.195*(1-k)**1.12;o.scale.set(size,size*1.65,1)
+      let k=(i/steam.length+tm*(t>4.9&&t<12?.42:.33))%1, w=(.52+k*2.9)*chug;
+      o.position.copy(root.position);o.position.x+=.18*sin(8*k+tm*1.4)+k*(2.4+.6*sin(4*k+tm*1.1));
+      o.position.z-=.75+k*k*4.2;o.position.y=4.46+5.6*k;
+      o.material.opacity=.28*chug*(1-k)**1.1*(k<.1?k*10:1);o.scale.set(w*1.2,w*.95,1)
     })
   }
 }

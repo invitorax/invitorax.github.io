@@ -224,8 +224,75 @@ wishForm.addEventListener('submit',event=>{
 });
 q("#share").addEventListener("click",async()=>{const link=new URL(location.href);link.hash="";link.searchParams.delete("frame");link.searchParams.delete("play");const data={title:"Priya & Arjun · The Wedding Express",text:"You're invited to our wedding!",url:link.href};try{if(navigator.share){await navigator.share(data);q("#shareStatus").textContent="Invitation shared."}else if(navigator.clipboard){await navigator.clipboard.writeText(data.url);q("#shareStatus").textContent="Invitation link copied."}else q("#shareStatus").textContent="Copy this page's address to share."}catch(e){if(e.name!=="AbortError")q("#shareStatus").textContent="Copy this page's address to share."}});
 const music=q("#music"),musicToggle=q("#musicToggle");music.volume=.34;
+let sfxCtx=null,steamBuf=null,lastHornAt=-9999,queuedHornUntil=0;
+function getSfx(){
+  if(sfxCtx||reduce)return sfxCtx;
+  const AC=window.AudioContext||window.webkitAudioContext;
+  if(!AC)return null;
+  try{sfxCtx=new AC()}catch{return null}
+  return sfxCtx;
+}
+function playDepartureHorn(force=false,level=1){
+  if(reduce||recording)return false;
+  const nowMs=performance.now();
+  if(!force&&nowMs-lastHornAt<3400)return false;
+  const ctx=getSfx();if(!ctx)return false;
+  if(ctx.state==="suspended"){
+    ctx.resume().then(()=>{if(ctx.state==="running")playDepartureHorn(force,level)}).catch(()=>{});
+    if(ctx.state==="suspended"){queuedHornUntil=nowMs+15000;return false}
+  }
+  lastHornAt=nowMs;queuedHornUntil=0;
+  const t0=ctx.currentTime+.02;
+  // Two-tone brass steam train horn (two-blast departure cadence)
+  const lp=ctx.createBiquadFilter();lp.type="lowpass";lp.frequency.setValueAtTime(1450,t0);lp.Q.value=1.35;
+  const master=ctx.createGain();master.gain.value=.24*level;master.connect(ctx.destination);lp.connect(master);
+  const blast=(start,dur,gainMax=1)=>{
+    const g=ctx.createGain();
+    g.gain.setValueAtTime(.0001,start);
+    g.gain.linearRampToValueAtTime(.42*gainMax,start+.065);
+    g.gain.setValueAtTime(.38*gainMax,start+dur-.16);
+    g.gain.exponentialRampToValueAtTime(.0001,start+dur);
+    g.connect(lp);
+    for(const [freq,amp,type] of [[277.18,.48,"sawtooth"],[349.23,.40,"sawtooth"],[415.30,.32,"triangle"],[554.37,.16,"sine"]]){
+      const osc=ctx.createOscillator(),vg=ctx.createGain();
+      osc.type=type;vg.gain.value=amp;
+      osc.frequency.setValueAtTime(freq*.98,start);
+      osc.frequency.exponentialRampToValueAtTime(freq,start+.07);
+      osc.frequency.exponentialRampToValueAtTime(freq*.975,start+dur);
+      osc.connect(vg);vg.connect(g);osc.start(start);osc.stop(start+dur+.04)
+    }
+  };
+  blast(t0,.44,.88);blast(t0+.58,1.18,1);
+  // Pressurized steam cylinder release & rhythmic chuff synchronized with departure motion
+  if(!steamBuf){
+    const len=Math.floor(ctx.sampleRate*2.4);steamBuf=ctx.createBuffer(1,len,ctx.sampleRate);
+    const data=steamBuf.getChannelData(0);let last=0;
+    for(let i=0;i<len;i++){last=(last+(Math.random()*2-1)*.18)*.92;data[i]=last*2.2}
+  }
+  const src=ctx.createBufferSource();src.buffer=steamBuf;
+  const bp=ctx.createBiquadFilter();bp.type="bandpass";bp.frequency.setValueAtTime(1150,t0);bp.frequency.exponentialRampToValueAtTime(540,t0+2.3);bp.Q.value=.75;
+  const sg=ctx.createGain();
+  sg.gain.setValueAtTime(.0001,t0);
+  sg.gain.linearRampToValueAtTime(.55,t0+.14);
+  sg.gain.linearRampToValueAtTime(.18,t0+.62);
+  sg.gain.linearRampToValueAtTime(.46,t0+.76);
+  sg.gain.linearRampToValueAtTime(.16,t0+1.18);
+  sg.gain.linearRampToValueAtTime(.42,t0+1.34);
+  sg.gain.exponentialRampToValueAtTime(.0001,t0+2.35);
+  src.connect(bp);bp.connect(sg);sg.connect(master);src.start(t0);src.stop(t0+2.4);
+  return true
+}
+function unlockSfx(){
+  const ctx=getSfx();
+  if(!ctx)return;
+  if(ctx.state==="suspended")ctx.resume().then(()=>{
+    if(queuedHornUntil>performance.now()&&t>=4.2&&t<=12.5)playDepartureHorn()
+  }).catch(()=>{});
+  else if(queuedHornUntil>performance.now()&&t>=4.2&&t<=12.5)playDepartureHorn()
+}
+for(const ev of ["pointerdown","touchstart","touchend","click","keydown"])window.addEventListener(ev,unlockSfx,{capture:true,passive:true});
 function musicState(on){musicToggle.setAttribute("aria-pressed",String(on));musicToggle.setAttribute("aria-label",on?"Pause background music":"Play background music");musicToggle.innerHTML=on?'♫ <span class="desktop-only">Music on</span>':'♫ <span class="desktop-only">Music</span>'}
-musicToggle.addEventListener("click",async()=>{if(music.paused){try{await music.play();musicState(true)}catch{musicState(false)}}else{music.pause();musicState(false)}});
+musicToggle.addEventListener("click",async()=>{unlockSfx();if(music.paused){try{await music.play();musicState(true)}catch{musicState(false)}}else{music.pause();musicState(false)}});
 music.addEventListener("pause",()=>musicState(false));music.addEventListener("play",()=>musicState(true));
 
 const world=q("#world"),movie=q("#movie"),site=q("#site"),panels=qa(".panel"),auto=q("#auto"),both=q("#playComparison");
@@ -662,6 +729,7 @@ function useFilm(){
 function tick(now){
   const delta=last?Math.min(.11,(now-last)/1000):0;last=now;
   if(document.hidden){requestAnimationFrame(tick);return}
+  const prevT=t;
   readScroll();
   const active=mode!=="held";
   if(mode==="scroll"){
@@ -697,6 +765,11 @@ function tick(now){
     life=t;
     if(t>=target-.005){t=life=target;halt()}
     writeScroll(t);panelAt(t)
+  }
+  if(active&&!recording){
+    if(prevT<4.9&&t>=4.9)playDepartureHorn(false,1);
+    else if(prevT<8.85&&t>=8.85)playDepartureHorn(false,.78);
+    else if(prevT<36.75&&t>=36.75)playDepartureHorn(false,.75);
   }
   if(!active&&!reduce&&!compare)ambientTime+=delta;
   life=t+(compare?0:ambientTime);
